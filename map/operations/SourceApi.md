@@ -12,6 +12,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonMediaconnect/Api/SourceApi.cs
 - **Signature**: `AddFlowSources2(AddFlowSources2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`
 - **Returns**: `AddFlowSourcesResponse`
+- **Result**: `Task<ApiResult<AddFlowSourcesResponse, AddFlowSources2Error>> AddFlowSources2AsResult(AddFlowSources2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddFlowSources2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonMediaconnect/Api/SourceApi.cs
 - **Signature**: `RemoveFlowSource2(RemoveFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `SourceArn`
 - **Returns**: `RemoveFlowSourceResponse`
+- **Result**: `Task<ApiResult<RemoveFlowSourceResponse, RemoveFlowSource2Error>> RemoveFlowSource2AsResult(RemoveFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveFlowSource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.SourceApi` · Source: `src/AmazonMediaconnect/Api/SourceApi.cs
 - **Signature**: `UpdateFlowSource2(UpdateFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `SourceArn`
 - **Returns**: `UpdateFlowSourceResponse`
+- **Result**: `Task<ApiResult<UpdateFlowSourceResponse, UpdateFlowSource2Error>> UpdateFlowSource2AsResult(UpdateFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFlowSource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

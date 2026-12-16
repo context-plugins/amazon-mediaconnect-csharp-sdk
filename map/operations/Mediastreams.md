@@ -12,6 +12,7 @@ Accessor: `client.Mediastreams` · Source: `src/AmazonMediaconnect/Api/Mediastre
 - **Signature**: `AddFlowMediaStreams2(AddFlowMediaStreams2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`
 - **Returns**: `AddFlowMediaStreamsResponse`
+- **Result**: `Task<ApiResult<AddFlowMediaStreamsResponse, AddFlowMediaStreams2Error>> AddFlowMediaStreams2AsResult(AddFlowMediaStreams2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddFlowMediaStreams2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Mediastreams` · Source: `src/AmazonMediaconnect/Api/Mediastre
 - **Signature**: `RemoveFlowMediaStream2(RemoveFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `MediaStreamName`
 - **Returns**: `RemoveFlowMediaStreamResponse`
+- **Result**: `Task<ApiResult<RemoveFlowMediaStreamResponse, RemoveFlowMediaStream2Error>> RemoveFlowMediaStream2AsResult(RemoveFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveFlowMediaStream2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.Mediastreams` · Source: `src/AmazonMediaconnect/Api/Mediastre
 - **Signature**: `UpdateFlowMediaStream2(UpdateFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `MediaStreamName`
 - **Returns**: `UpdateFlowMediaStreamResponse`
+- **Result**: `Task<ApiResult<UpdateFlowMediaStreamResponse, UpdateFlowMediaStream2Error>> UpdateFlowMediaStream2AsResult(UpdateFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFlowMediaStream2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

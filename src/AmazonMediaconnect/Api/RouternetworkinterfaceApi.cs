@@ -54,6 +54,32 @@ public sealed class RouternetworkinterfaceApi
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Router Network Interface
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetRouterNetworkInterfaceResponse"/> of <see cref="BatchGetRouterNetworkInterface2Error"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about multiple router network interfaces in AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<BatchGetRouterNetworkInterfaceResponse, BatchGetRouterNetworkInterface2Error>> BatchGetRouterNetworkInterface2AsResult(BatchGetRouterNetworkInterface2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/routerNetworkInterfaces"),
+            [],
+            [new Param("arns", request.Arns)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BatchGetRouterNetworkInterfaceResponse>(),
+            BatchGetRouterNetworkInterface2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Create Router Network Interface
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class RouternetworkinterfaceApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/routerNetworkInterface"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateRouterNetworkInterfaceResponse>(),
+            CreateRouterNetworkInterfaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Create Router Network Interface
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateRouterNetworkInterfaceResponse"/> of <see cref="CreateRouterNetworkInterfaceError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new router network interface in AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<CreateRouterNetworkInterfaceResponse, CreateRouterNetworkInterfaceError>> CreateRouterNetworkInterfaceAsResult(CreateRouterNetworkInterfaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/routerNetworkInterface"),
             [],
             [],
@@ -108,6 +160,32 @@ public sealed class RouternetworkinterfaceApi
             cancellationToken);
 
     /// <summary>
+    /// Delete Router Network Interface
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteRouterNetworkInterfaceResponse"/> of <see cref="DeleteRouterNetworkInterfaceError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a router network interface from AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<DeleteRouterNetworkInterfaceResponse, DeleteRouterNetworkInterfaceError>> DeleteRouterNetworkInterfaceAsResult(DeleteRouterNetworkInterfaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/routerNetworkInterface/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteRouterNetworkInterfaceResponse>(),
+            DeleteRouterNetworkInterfaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Router Network Interface
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class RouternetworkinterfaceApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/routerNetworkInterface/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetRouterNetworkInterfaceResponse>(),
+            GetRouterNetworkInterfaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Router Network Interface
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetRouterNetworkInterfaceResponse"/> of <see cref="GetRouterNetworkInterfaceError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a specific router network interface in AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<GetRouterNetworkInterfaceResponse, GetRouterNetworkInterfaceError>> GetRouterNetworkInterfaceAsResult(GetRouterNetworkInterfaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/routerNetworkInterface/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],
@@ -162,6 +266,32 @@ public sealed class RouternetworkinterfaceApi
             cancellationToken);
 
     /// <summary>
+    /// List Router Network Interfaces
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListRouterNetworkInterfacesResponse"/> of <see cref="ListRouterNetworkInterfaces2Error"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a list of router network interfaces in AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<ListRouterNetworkInterfacesResponse, ListRouterNetworkInterfaces2Error>> ListRouterNetworkInterfaces2AsResult(ListRouterNetworkInterfaces2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/routerNetworkInterfaces"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListRouterNetworkInterfacesResponse>(),
+            ListRouterNetworkInterfaces2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Router Network Interface
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +306,32 @@ public sealed class RouternetworkinterfaceApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/routerNetworkInterface/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateRouterNetworkInterfaceResponse>(),
+            UpdateRouterNetworkInterfaceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Router Network Interface
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateRouterNetworkInterfaceResponse"/> of <see cref="UpdateRouterNetworkInterfaceError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the configuration of an existing router network interface in AWS Elemental MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<UpdateRouterNetworkInterfaceResponse, UpdateRouterNetworkInterfaceError>> UpdateRouterNetworkInterfaceAsResult(UpdateRouterNetworkInterfaceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/routerNetworkInterface/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],

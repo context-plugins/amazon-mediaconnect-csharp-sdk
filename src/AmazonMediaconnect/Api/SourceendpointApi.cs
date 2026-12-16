@@ -54,6 +54,32 @@ public sealed class SourceendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Source Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetSourceEndpointResponse"/> of <see cref="BatchGetSourceEndpoint2Error"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about multiple source endpoints in a single request.
+    /// </remarks>
+    public Task<ApiResult<BatchGetSourceEndpointResponse, BatchGetSourceEndpoint2Error>> BatchGetSourceEndpoint2AsResult(BatchGetSourceEndpoint2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/sourceEndpoints"),
+            [],
+            [new Param("arns", request.Arns)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BatchGetSourceEndpointResponse>(),
+            BatchGetSourceEndpoint2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Deregister Source Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class SourceendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/sourceEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeregisterSourceEndpointResponse>(),
+            DeregisterSourceEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Deregister Source Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeregisterSourceEndpointResponse"/> of <see cref="DeregisterSourceEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Deregisters a source endpoint from MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<DeregisterSourceEndpointResponse, DeregisterSourceEndpointError>> DeregisterSourceEndpointAsResult(DeregisterSourceEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/sourceEndpoint/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],
@@ -108,6 +160,32 @@ public sealed class SourceendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Get Source Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetSourceEndpointResponse"/> of <see cref="GetSourceEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a source endpoint.
+    /// </remarks>
+    public Task<ApiResult<GetSourceEndpointResponse, GetSourceEndpointError>> GetSourceEndpointAsResult(GetSourceEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/sourceEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetSourceEndpointResponse>(),
+            GetSourceEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Source Endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class SourceendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/sourceEndpoints"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListSourceEndpointsResponse>(),
+            ListSourceEndpoints2Error.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Source Endpoints
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListSourceEndpointsResponse"/> of <see cref="ListSourceEndpoints2Error"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a list of the source endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.
+    /// </remarks>
+    public Task<ApiResult<ListSourceEndpointsResponse, ListSourceEndpoints2Error>> ListSourceEndpoints2AsResult(ListSourceEndpoints2Request request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/sourceEndpoints"),
             [],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
@@ -162,6 +266,32 @@ public sealed class SourceendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Register Source Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RegisterSourceEndpointResponse"/> of <see cref="RegisterSourceEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Registers a new source endpoint in MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<RegisterSourceEndpointResponse, RegisterSourceEndpointError>> RegisterSourceEndpointAsResult(RegisterSourceEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/sourceEndpoint"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RegisterSourceEndpointResponse>(),
+            RegisterSourceEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Source Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +306,32 @@ public sealed class SourceendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/sourceEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateSourceEndpointResponse>(),
+            UpdateSourceEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Source Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateSourceEndpointResponse"/> of <see cref="UpdateSourceEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the configuration of a source endpoint.
+    /// </remarks>
+    public Task<ApiResult<UpdateSourceEndpointResponse, UpdateSourceEndpointError>> UpdateSourceEndpointAsResult(UpdateSourceEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/sourceEndpoint/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],

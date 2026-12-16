@@ -13,6 +13,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
   - required: `Arns`
 - **Query params (wire ← C#)**: `arns` ← `Arns`
 - **Returns**: `BatchGetSourceEndpointResponse`
+- **Result**: `Task<ApiResult<BatchGetSourceEndpointResponse, BatchGetSourceEndpoint2Error>> BatchGetSourceEndpoint2AsResult(BatchGetSourceEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetSourceEndpoint2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
 - **Signature**: `DeregisterSourceEndpoint(DeregisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `DeregisterSourceEndpointResponse`
+- **Result**: `Task<ApiResult<DeregisterSourceEndpointResponse, DeregisterSourceEndpointError>> DeregisterSourceEndpointAsResult(DeregisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterSourceEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
 - **Signature**: `GetSourceEndpoint(GetSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `GetSourceEndpointResponse`
+- **Result**: `Task<ApiResult<GetSourceEndpointResponse, GetSourceEndpointError>> GetSourceEndpointAsResult(GetSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSourceEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +79,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
 - **Signature**: `ListSourceEndpoints2(ListSourceEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListSourceEndpointsResponse`
+- **Result**: `Task<ApiResult<ListSourceEndpointsResponse, ListSourceEndpoints2Error>> ListSourceEndpoints2AsResult(ListSourceEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListSourceEndpoints2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
 - **Auth**: `options.Sigv4`
 - **Signature**: `RegisterSourceEndpoint(RegisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `RegisterSourceEndpointResponse`
+- **Result**: `Task<ApiResult<RegisterSourceEndpointResponse, RegisterSourceEndpointError>> RegisterSourceEndpointAsResult(RegisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RegisterSourceEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetSourceEndpointServiceQuotaExceededException([NotNullWhen(true)] out SourceEndpointServiceQuotaExceededException? value)` [420] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -119,6 +124,7 @@ Accessor: `client.SourceendpointApi` · Source: `src/AmazonMediaconnect/Api/Sour
 - **Signature**: `UpdateSourceEndpoint(UpdateSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `UpdateSourceEndpointResponse`
+- **Result**: `Task<ApiResult<UpdateSourceEndpointResponse, UpdateSourceEndpointError>> UpdateSourceEndpointAsResult(UpdateSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSourceEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

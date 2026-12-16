@@ -13,6 +13,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
   - required: `Arns`
 - **Query params (wire ← C#)**: `arns` ← `Arns`
 - **Returns**: `BatchGetRouterNetworkInterfaceResponse`
+- **Result**: `Task<ApiResult<BatchGetRouterNetworkInterfaceResponse, BatchGetRouterNetworkInterface2Error>> BatchGetRouterNetworkInterface2AsResult(BatchGetRouterNetworkInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetRouterNetworkInterface2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateRouterNetworkInterface(CreateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateRouterNetworkInterfaceResponse`
+- **Result**: `Task<ApiResult<CreateRouterNetworkInterfaceResponse, CreateRouterNetworkInterfaceError>> CreateRouterNetworkInterfaceAsResult(CreateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateRouterNetworkInterfaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetRouterNetworkInterfaceServiceQuotaExceededException([NotNullWhen(true)] out RouterNetworkInterfaceServiceQuotaExceededException? value)` [420] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -55,6 +57,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
 - **Signature**: `DeleteRouterNetworkInterface(DeleteRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `DeleteRouterNetworkInterfaceResponse`
+- **Result**: `Task<ApiResult<DeleteRouterNetworkInterfaceResponse, DeleteRouterNetworkInterfaceError>> DeleteRouterNetworkInterfaceAsResult(DeleteRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteRouterNetworkInterfaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
 - **Signature**: `GetRouterNetworkInterface(GetRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `GetRouterNetworkInterfaceResponse`
+- **Result**: `Task<ApiResult<GetRouterNetworkInterfaceResponse, GetRouterNetworkInterfaceError>> GetRouterNetworkInterfaceAsResult(GetRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetRouterNetworkInterfaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -99,6 +103,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
 - **Signature**: `ListRouterNetworkInterfaces2(ListRouterNetworkInterfaces2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListRouterNetworkInterfacesResponse`
+- **Result**: `Task<ApiResult<ListRouterNetworkInterfacesResponse, ListRouterNetworkInterfaces2Error>> ListRouterNetworkInterfaces2AsResult(ListRouterNetworkInterfaces2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListRouterNetworkInterfaces2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -120,6 +125,7 @@ Accessor: `client.RouternetworkinterfaceApi` · Source: `src/AmazonMediaconnect/
 - **Signature**: `UpdateRouterNetworkInterface(UpdateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Arn`
 - **Returns**: `UpdateRouterNetworkInterfaceResponse`
+- **Result**: `Task<ApiResult<UpdateRouterNetworkInterfaceResponse, UpdateRouterNetworkInterfaceError>> UpdateRouterNetworkInterfaceAsResult(UpdateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateRouterNetworkInterfaceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

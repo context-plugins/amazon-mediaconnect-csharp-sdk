@@ -54,6 +54,32 @@ public sealed class DestinationendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Batch Get Destination Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="BatchGetDestinationEndpointResponse"/> of <see cref="BatchGetDestinationEndpointApiError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about multiple destination endpoints in a single request.
+    /// </remarks>
+    public Task<ApiResult<BatchGetDestinationEndpointResponse, BatchGetDestinationEndpointApiError>> BatchGetDestinationEndpointAsResult(BatchGetDestinationEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/destinationEndpoints"),
+            [],
+            [new Param("arns", request.Arns)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<BatchGetDestinationEndpointResponse>(),
+            BatchGetDestinationEndpointApiError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Deregister Destination Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class DestinationendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/destinationEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeregisterDestinationEndpointResponse>(),
+            DeregisterDestinationEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Deregister Destination Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeregisterDestinationEndpointResponse"/> of <see cref="DeregisterDestinationEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Deregisters a destination endpoint from MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<DeregisterDestinationEndpointResponse, DeregisterDestinationEndpointError>> DeregisterDestinationEndpointAsResult(DeregisterDestinationEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/destinationEndpoint/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],
@@ -108,6 +160,32 @@ public sealed class DestinationendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Get Destination Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetDestinationEndpointResponse"/> of <see cref="GetDestinationEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves information about a destination endpoint.
+    /// </remarks>
+    public Task<ApiResult<GetDestinationEndpointResponse, GetDestinationEndpointError>> GetDestinationEndpointAsResult(GetDestinationEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/destinationEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetDestinationEndpointResponse>(),
+            GetDestinationEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Destination Endpoints
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class DestinationendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/destinationEndpoints"),
+            [],
+            [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<ListDestinationEndpointsResponse>(),
+            ListDestinationEndpointsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Destination Endpoints
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListDestinationEndpointsResponse"/> of <see cref="ListDestinationEndpointsError"/> instance.</returns>
+    /// <remarks>
+    /// Retrieves a list of the destination endpoints in your account. The results are paginated. Use the NextToken value that's returned to retrieve additional results.
+    /// </remarks>
+    public Task<ApiResult<ListDestinationEndpointsResponse, ListDestinationEndpointsError>> ListDestinationEndpointsAsResult(ListDestinationEndpointsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/destinationEndpoints"),
             [],
             [new Param("maxResults", request.MaxResults), new Param("nextToken", request.NextToken)],
@@ -162,6 +266,32 @@ public sealed class DestinationendpointApi
             cancellationToken);
 
     /// <summary>
+    /// Register Destination Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="RegisterDestinationEndpointResponse"/> of <see cref="RegisterDestinationEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Registers a new destination endpoint in MediaConnect.
+    /// </remarks>
+    public Task<ApiResult<RegisterDestinationEndpointResponse, RegisterDestinationEndpointError>> RegisterDestinationEndpointAsResult(RegisterDestinationEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/v1/destinationEndpoint"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<RegisterDestinationEndpointResponse>(),
+            RegisterDestinationEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Destination Endpoint
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +306,32 @@ public sealed class DestinationendpointApi
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/v1/destinationEndpoint/{Arn}"),
+            [new TemplateParam("Arn", request.Arn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateDestinationEndpointResponse>(),
+            UpdateDestinationEndpointError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Destination Endpoint
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateDestinationEndpointResponse"/> of <see cref="UpdateDestinationEndpointError"/> instance.</returns>
+    /// <remarks>
+    /// Updates the configuration of a destination endpoint.
+    /// </remarks>
+    public Task<ApiResult<UpdateDestinationEndpointResponse, UpdateDestinationEndpointError>> UpdateDestinationEndpointAsResult(UpdateDestinationEndpointRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/v1/destinationEndpoint/{Arn}"),
             [new TemplateParam("Arn", request.Arn)],
             [],

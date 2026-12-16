@@ -12,6 +12,7 @@ Accessor: `client.Reservations` · Source: `src/AmazonMediaconnect/Api/Reservati
 - **Signature**: `DescribeReservation(DescribeReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `ReservationArn`
 - **Returns**: `DescribeReservationResponse`
+- **Result**: `Task<ApiResult<DescribeReservationResponse, DescribeReservationError>> DescribeReservationAsResult(DescribeReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReservationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Reservations` · Source: `src/AmazonMediaconnect/Api/Reservati
 - **Signature**: `ListReservations(ListReservationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListReservationsResponse`
+- **Result**: `Task<ApiResult<ListReservationsResponse, ListReservationsError>> ListReservationsAsResult(ListReservationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListReservationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -229,8 +229,9 @@ public record RouterInput
     /// <summary>
     /// The type of content quality analysis applied to the router input.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("ContentQualityAnalysisType")]
-    public string ContentQualityAnalysisType { get; } = "CONTENT_LEVEL";
+    public string ContentQualityAnalysisType { get; private init; } = "CONTENT_LEVEL";
 
     /// <summary>
     /// Exactly one member is set.

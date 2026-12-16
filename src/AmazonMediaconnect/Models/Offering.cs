@@ -25,8 +25,9 @@ public record Offering
     /// <summary>
     /// The unit of measurement for the duration of the offering.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("DurationUnits")]
-    public string DurationUnits { get; } = "MONTHS";
+    public string DurationUnits { get; private init; } = "MONTHS";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) that MediaConnect assigns to the offering.
@@ -61,8 +62,9 @@ public record Offering
     /// <summary>
     /// The unit of measurement that is used for billing. This value, in combination with pricePerUnit, makes up the rate.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("PriceUnits")]
-    public string PriceUnits { get; } = "HOURLY";
+    public string PriceUnits { get; private init; } = "HOURLY";
 
     [JsonPropertyName("ResourceSpecification")]
     public required ResourceSpecification ResourceSpecification

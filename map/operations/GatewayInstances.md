@@ -13,6 +13,7 @@ Accessor: `client.GatewayInstances` · Source: `src/AmazonMediaconnect/Api/Gatew
   - required: `GatewayInstanceArn`
 - **Query params (wire ← C#)**: `force` ← `Force`
 - **Returns**: `DeregisterGatewayInstanceResponse`
+- **Result**: `Task<ApiResult<DeregisterGatewayInstanceResponse, DeregisterGatewayInstanceError>> DeregisterGatewayInstanceAsResult(DeregisterGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeregisterGatewayInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.GatewayInstances` · Source: `src/AmazonMediaconnect/Api/Gatew
 - **Signature**: `DescribeGatewayInstance(DescribeGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GatewayInstanceArn`
 - **Returns**: `DescribeGatewayInstanceResponse`
+- **Result**: `Task<ApiResult<DescribeGatewayInstanceResponse, DescribeGatewayInstanceError>> DescribeGatewayInstanceAsResult(DescribeGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeGatewayInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +59,7 @@ Accessor: `client.GatewayInstances` · Source: `src/AmazonMediaconnect/Api/Gatew
 - **Signature**: `ListGatewayInstances(ListGatewayInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `filterArn` ← `FilterArn`, `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListGatewayInstancesResponse`
+- **Result**: `Task<ApiResult<ListGatewayInstancesResponse, ListGatewayInstancesError>> ListGatewayInstancesAsResult(ListGatewayInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListGatewayInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -77,6 +80,7 @@ Accessor: `client.GatewayInstances` · Source: `src/AmazonMediaconnect/Api/Gatew
 - **Signature**: `UpdateGatewayInstance(UpdateGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `GatewayInstanceArn`
 - **Returns**: `UpdateGatewayInstanceResponse`
+- **Result**: `Task<ApiResult<UpdateGatewayInstanceResponse, UpdateGatewayInstanceError>> UpdateGatewayInstanceAsResult(UpdateGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateGatewayInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

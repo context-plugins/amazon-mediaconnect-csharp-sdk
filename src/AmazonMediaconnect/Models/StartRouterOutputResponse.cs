@@ -40,8 +40,9 @@ public record StartRouterOutputResponse
     /// <summary>
     /// The type of maintenance schedule associated with the router output.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("MaintenanceScheduleType")]
-    public string MaintenanceScheduleType { get; } = "WINDOW";
+    public string MaintenanceScheduleType { get; private init; } = "WINDOW";
 
     /// <summary>
     /// Exactly one member is set.

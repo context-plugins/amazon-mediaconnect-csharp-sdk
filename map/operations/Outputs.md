@@ -12,6 +12,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `AddBridgeOutputs2(AddBridgeOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BridgeArn`
 - **Returns**: `AddBridgeOutputsResponse`
+- **Result**: `Task<ApiResult<AddBridgeOutputsResponse, AddBridgeOutputs2Error>> AddBridgeOutputs2AsResult(AddBridgeOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddBridgeOutputs2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `AddFlowOutputs2(AddFlowOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`
 - **Returns**: `AddFlowOutputsResponse`
+- **Result**: `Task<ApiResult<AddFlowOutputsResponse, AddFlowOutputs2Error>> AddFlowOutputs2AsResult(AddFlowOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddFlowOutputs2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetAddFlowOutputs420Exception([NotNullWhen(true)] out AddFlowOutputs420Exception? value)` [420] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -58,6 +60,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `RemoveBridgeOutput2(RemoveBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BridgeArn`, `OutputName`
 - **Returns**: `RemoveBridgeOutputResponse`
+- **Result**: `Task<ApiResult<RemoveBridgeOutputResponse, RemoveBridgeOutput2Error>> RemoveBridgeOutput2AsResult(RemoveBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveBridgeOutput2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -80,6 +83,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `RemoveFlowOutput2(RemoveFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `OutputArn`
 - **Returns**: `RemoveFlowOutputResponse`
+- **Result**: `Task<ApiResult<RemoveFlowOutputResponse, RemoveFlowOutput2Error>> RemoveFlowOutput2AsResult(RemoveFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveFlowOutput2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -101,6 +105,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `UpdateBridgeOutput2(UpdateBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `BridgeArn`, `OutputName`
 - **Returns**: `UpdateBridgeOutputResponse`
+- **Result**: `Task<ApiResult<UpdateBridgeOutputResponse, UpdateBridgeOutput2Error>> UpdateBridgeOutput2AsResult(UpdateBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateBridgeOutput2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -124,6 +129,7 @@ Accessor: `client.Outputs` · Source: `src/AmazonMediaconnect/Api/Outputs.cs` ·
 - **Signature**: `UpdateFlowOutput2(UpdateFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`, `OutputArn`
 - **Returns**: `UpdateFlowOutputResponse`
+- **Result**: `Task<ApiResult<UpdateFlowOutputResponse, UpdateFlowOutput2Error>> UpdateFlowOutput2AsResult(UpdateFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFlowOutput2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

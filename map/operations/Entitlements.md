@@ -12,6 +12,7 @@ Accessor: `client.Entitlements` · Source: `src/AmazonMediaconnect/Api/Entitleme
 - **Signature**: `GrantFlowEntitlements(GrantFlowEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FlowArn`
 - **Returns**: `GrantFlowEntitlementsResponse`
+- **Result**: `Task<ApiResult<GrantFlowEntitlementsResponse, GrantFlowEntitlementsError>> GrantFlowEntitlementsAsResult(GrantFlowEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GrantFlowEntitlementsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetGrantFlowEntitlements420Exception([NotNullWhen(true)] out GrantFlowEntitlements420Exception? value)` [420] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -35,6 +36,7 @@ Accessor: `client.Entitlements` · Source: `src/AmazonMediaconnect/Api/Entitleme
 - **Signature**: `ListEntitlements(ListEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListEntitlementsResponse`
+- **Result**: `Task<ApiResult<ListEntitlementsResponse, ListEntitlementsError>> ListEntitlementsAsResult(ListEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListEntitlementsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Entitlements` · Source: `src/AmazonMediaconnect/Api/Entitleme
 - **Signature**: `RevokeFlowEntitlement(RevokeFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EntitlementArn`, `FlowArn`
 - **Returns**: `RevokeFlowEntitlementResponse`
+- **Result**: `Task<ApiResult<RevokeFlowEntitlementResponse, RevokeFlowEntitlementError>> RevokeFlowEntitlementAsResult(RevokeFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RevokeFlowEntitlementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -75,6 +78,7 @@ Accessor: `client.Entitlements` · Source: `src/AmazonMediaconnect/Api/Entitleme
 - **Signature**: `UpdateFlowEntitlement(UpdateFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EntitlementArn`, `FlowArn`
 - **Returns**: `UpdateFlowEntitlementResponse`
+- **Result**: `Task<ApiResult<UpdateFlowEntitlementResponse, UpdateFlowEntitlementError>> UpdateFlowEntitlementAsResult(UpdateFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateFlowEntitlementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

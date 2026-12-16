@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -52,6 +52,33 @@ catch (ApiException<AddBridgeOutputsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.AddBridgeOutputsAsResult(new AddBridgeOutputsRequest
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddBridgeOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -70,6 +97,8 @@ catch (ApiException<AddBridgeOutputsError> ex)
 **OnSuccess**: <code>[AddBridgeOutputsResponse](src/AmazonMediaconnect/Models/AddBridgeOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddBridgeOutputsError](src/AmazonMediaconnect/Errors/AddBridgeOutputsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddBridgeOutputsResponse, AddBridgeOutputsError&gt;&gt; AddBridgeOutputsAsResult(AddBridgeOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -121,6 +150,33 @@ catch (ApiException<AddBridgeSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.AddBridgeSourcesAsResult(new AddBridgeSourcesRequest
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddBridgeSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -139,6 +195,8 @@ catch (ApiException<AddBridgeSourcesError> ex)
 **OnSuccess**: <code>[AddBridgeSourcesResponse](src/AmazonMediaconnect/Models/AddBridgeSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddBridgeSourcesError](src/AmazonMediaconnect/Errors/AddBridgeSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddBridgeSourcesResponse, AddBridgeSourcesError&gt;&gt; AddBridgeSourcesAsResult(AddBridgeSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +245,30 @@ catch (ApiException<CreateBridgeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.CreateBridgeAsResult(new CreateBridgeRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateBridgeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +287,8 @@ catch (ApiException<CreateBridgeError> ex)
 **OnSuccess**: <code>[CreateBridgeResponse](src/AmazonMediaconnect/Models/CreateBridgeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateBridgeError](src/AmazonMediaconnect/Errors/CreateBridgeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateBridgeResponse, CreateBridgeError&gt;&gt; CreateBridgeAsResult(CreateBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +337,30 @@ catch (ApiException<DeleteBridgeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.DeleteBridgeAsResult(new DeleteBridgeRequest { BridgeArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteBridgeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +379,8 @@ catch (ApiException<DeleteBridgeError> ex)
 **OnSuccess**: <code>[DeleteBridgeResponse](src/AmazonMediaconnect/Models/DeleteBridgeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteBridgeError](src/AmazonMediaconnect/Errors/DeleteBridgeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteBridgeResponse, DeleteBridgeError&gt;&gt; DeleteBridgeAsResult(DeleteBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -319,6 +429,33 @@ catch (ApiException<DescribeBridgeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.DescribeBridgeAsResult(new DescribeBridgeRequest
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeBridgeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -337,6 +474,8 @@ catch (ApiException<DescribeBridgeError> ex)
 **OnSuccess**: <code>[DescribeBridgeResponse](src/AmazonMediaconnect/Models/DescribeBridgeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeBridgeError](src/AmazonMediaconnect/Errors/DescribeBridgeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeBridgeResponse, DescribeBridgeError&gt;&gt; DescribeBridgeAsResult(DescribeBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -385,6 +524,30 @@ catch (ApiException<ListBridgesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.ListBridgesAsResult(new ListBridgesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBridgesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -403,6 +566,8 @@ catch (ApiException<ListBridgesError> ex)
 **OnSuccess**: <code>[ListBridgesResponse](src/AmazonMediaconnect/Models/ListBridgesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListBridgesError](src/AmazonMediaconnect/Errors/ListBridgesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBridgesResponse, ListBridgesError&gt;&gt; ListBridgesAsResult(ListBridgesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -455,6 +620,34 @@ catch (ApiException<RemoveBridgeOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.RemoveBridgeOutputAsResult(new RemoveBridgeOutputRequest
+{
+    BridgeArn = "some example string",
+    OutputName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveBridgeOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -473,6 +666,8 @@ catch (ApiException<RemoveBridgeOutputError> ex)
 **OnSuccess**: <code>[RemoveBridgeOutputResponse](src/AmazonMediaconnect/Models/RemoveBridgeOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveBridgeOutputError](src/AmazonMediaconnect/Errors/RemoveBridgeOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveBridgeOutputResponse, RemoveBridgeOutputError&gt;&gt; RemoveBridgeOutputAsResult(RemoveBridgeOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -525,6 +720,34 @@ catch (ApiException<RemoveBridgeSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.RemoveBridgeSourceAsResult(new RemoveBridgeSourceRequest
+{
+    BridgeArn = "some example string",
+    SourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveBridgeSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -543,6 +766,8 @@ catch (ApiException<RemoveBridgeSourceError> ex)
 **OnSuccess**: <code>[RemoveBridgeSourceResponse](src/AmazonMediaconnect/Models/RemoveBridgeSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveBridgeSourceError](src/AmazonMediaconnect/Errors/RemoveBridgeSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveBridgeSourceResponse, RemoveBridgeSourceError&gt;&gt; RemoveBridgeSourceAsResult(RemoveBridgeSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -591,6 +816,30 @@ catch (ApiException<UpdateBridgeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.UpdateBridgeAsResult(new UpdateBridgeRequest { BridgeArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -609,6 +858,8 @@ catch (ApiException<UpdateBridgeError> ex)
 **OnSuccess**: <code>[UpdateBridgeResponse](src/AmazonMediaconnect/Models/UpdateBridgeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeError](src/AmazonMediaconnect/Errors/UpdateBridgeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeResponse, UpdateBridgeError&gt;&gt; UpdateBridgeAsResult(UpdateBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -661,6 +912,34 @@ catch (ApiException<UpdateBridgeOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.UpdateBridgeOutputAsResult(new UpdateBridgeOutputRequest
+{
+    BridgeArn = "some example string",
+    OutputName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -679,6 +958,8 @@ catch (ApiException<UpdateBridgeOutputError> ex)
 **OnSuccess**: <code>[UpdateBridgeOutputResponse](src/AmazonMediaconnect/Models/UpdateBridgeOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeOutputError](src/AmazonMediaconnect/Errors/UpdateBridgeOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeOutputResponse, UpdateBridgeOutputError&gt;&gt; UpdateBridgeOutputAsResult(UpdateBridgeOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -731,6 +1012,34 @@ catch (ApiException<UpdateBridgeSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.UpdateBridgeSourceAsResult(new UpdateBridgeSourceRequest
+{
+    BridgeArn = "some example string",
+    SourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -749,6 +1058,8 @@ catch (ApiException<UpdateBridgeSourceError> ex)
 **OnSuccess**: <code>[UpdateBridgeSourceResponse](src/AmazonMediaconnect/Models/UpdateBridgeSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeSourceError](src/AmazonMediaconnect/Errors/UpdateBridgeSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeSourceResponse, UpdateBridgeSourceError&gt;&gt; UpdateBridgeSourceAsResult(UpdateBridgeSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -800,6 +1111,33 @@ catch (ApiException<UpdateBridgeStateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Bridges.UpdateBridgeStateAsResult(new UpdateBridgeStateRequest
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeStateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -818,6 +1156,8 @@ catch (ApiException<UpdateBridgeStateError> ex)
 **OnSuccess**: <code>[UpdateBridgeStateResponse](src/AmazonMediaconnect/Models/UpdateBridgeStateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeStateError](src/AmazonMediaconnect/Errors/UpdateBridgeStateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeStateResponse, UpdateBridgeStateError&gt;&gt; UpdateBridgeStateAsResult(UpdateBridgeStateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -871,6 +1211,31 @@ catch (ApiException<BatchGetDestinationEndpointApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.BatchGetDestinationEndpointAsResult(
+    new BatchGetDestinationEndpointRequest { Arns = ["some example string"] });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetDestinationEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -889,6 +1254,8 @@ catch (ApiException<BatchGetDestinationEndpointApiError> ex)
 **OnSuccess**: <code>[BatchGetDestinationEndpointResponse](src/AmazonMediaconnect/Models/BatchGetDestinationEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetDestinationEndpointApiError](src/AmazonMediaconnect/Errors/BatchGetDestinationEndpointApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetDestinationEndpointResponse, BatchGetDestinationEndpointApiError&gt;&gt; BatchGetDestinationEndpointAsResult(BatchGetDestinationEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -938,6 +1305,31 @@ catch (ApiException<DeregisterDestinationEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.DeregisterDestinationEndpointAsResult(
+    new DeregisterDestinationEndpointRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterDestinationEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -956,6 +1348,8 @@ catch (ApiException<DeregisterDestinationEndpointError> ex)
 **OnSuccess**: <code>[DeregisterDestinationEndpointResponse](src/AmazonMediaconnect/Models/DeregisterDestinationEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeregisterDestinationEndpointError](src/AmazonMediaconnect/Errors/DeregisterDestinationEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterDestinationEndpointResponse, DeregisterDestinationEndpointError&gt;&gt; DeregisterDestinationEndpointAsResult(DeregisterDestinationEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1007,6 +1401,33 @@ catch (ApiException<GetDestinationEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.GetDestinationEndpointAsResult(new GetDestinationEndpointRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDestinationEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1025,6 +1446,8 @@ catch (ApiException<GetDestinationEndpointError> ex)
 **OnSuccess**: <code>[GetDestinationEndpointResponse](src/AmazonMediaconnect/Models/GetDestinationEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetDestinationEndpointError](src/AmazonMediaconnect/Errors/GetDestinationEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDestinationEndpointResponse, GetDestinationEndpointError&gt;&gt; GetDestinationEndpointAsResult(GetDestinationEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1073,6 +1496,31 @@ catch (ApiException<ListDestinationEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.ListDestinationEndpointsAsResult(
+    new ListDestinationEndpointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDestinationEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1091,6 +1539,8 @@ catch (ApiException<ListDestinationEndpointsError> ex)
 **OnSuccess**: <code>[ListDestinationEndpointsResponse](src/AmazonMediaconnect/Models/ListDestinationEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListDestinationEndpointsError](src/AmazonMediaconnect/Errors/ListDestinationEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDestinationEndpointsResponse, ListDestinationEndpointsError&gt;&gt; ListDestinationEndpointsAsResult(ListDestinationEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1140,6 +1590,31 @@ catch (ApiException<RegisterDestinationEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.RegisterDestinationEndpointAsResult(
+    new RegisterDestinationEndpointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterDestinationEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1158,6 +1633,8 @@ catch (ApiException<RegisterDestinationEndpointError> ex)
 **OnSuccess**: <code>[RegisterDestinationEndpointResponse](src/AmazonMediaconnect/Models/RegisterDestinationEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RegisterDestinationEndpointError](src/AmazonMediaconnect/Errors/RegisterDestinationEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterDestinationEndpointResponse, RegisterDestinationEndpointError&gt;&gt; RegisterDestinationEndpointAsResult(RegisterDestinationEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1209,6 +1686,33 @@ catch (ApiException<UpdateDestinationEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DestinationendpointApi.UpdateDestinationEndpointAsResult(new UpdateDestinationEndpointRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDestinationEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1227,6 +1731,8 @@ catch (ApiException<UpdateDestinationEndpointError> ex)
 **OnSuccess**: <code>[UpdateDestinationEndpointResponse](src/AmazonMediaconnect/Models/UpdateDestinationEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateDestinationEndpointError](src/AmazonMediaconnect/Errors/UpdateDestinationEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDestinationEndpointResponse, UpdateDestinationEndpointError&gt;&gt; UpdateDestinationEndpointAsResult(UpdateDestinationEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1282,6 +1788,33 @@ catch (ApiException<GrantFlowEntitlementsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entitlements.GrantFlowEntitlementsAsResult(new GrantFlowEntitlementsRequest
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GrantFlowEntitlementsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1300,6 +1833,8 @@ catch (ApiException<GrantFlowEntitlementsError> ex)
 **OnSuccess**: <code>[GrantFlowEntitlementsResponse](src/AmazonMediaconnect/Models/GrantFlowEntitlementsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GrantFlowEntitlementsError](src/AmazonMediaconnect/Errors/GrantFlowEntitlementsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GrantFlowEntitlementsResponse, GrantFlowEntitlementsError&gt;&gt; GrantFlowEntitlementsAsResult(GrantFlowEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1348,6 +1883,30 @@ catch (ApiException<ListEntitlementsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entitlements.ListEntitlementsAsResult(new ListEntitlementsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEntitlementsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1366,6 +1925,8 @@ catch (ApiException<ListEntitlementsError> ex)
 **OnSuccess**: <code>[ListEntitlementsResponse](src/AmazonMediaconnect/Models/ListEntitlementsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListEntitlementsError](src/AmazonMediaconnect/Errors/ListEntitlementsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEntitlementsResponse, ListEntitlementsError&gt;&gt; ListEntitlementsAsResult(ListEntitlementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1418,6 +1979,34 @@ catch (ApiException<RevokeFlowEntitlementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entitlements.RevokeFlowEntitlementAsResult(new RevokeFlowEntitlementRequest
+{
+    EntitlementArn = "some example string",
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevokeFlowEntitlementResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1436,6 +2025,8 @@ catch (ApiException<RevokeFlowEntitlementError> ex)
 **OnSuccess**: <code>[RevokeFlowEntitlementResponse](src/AmazonMediaconnect/Models/RevokeFlowEntitlementResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RevokeFlowEntitlementError](src/AmazonMediaconnect/Errors/RevokeFlowEntitlementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevokeFlowEntitlementResponse, RevokeFlowEntitlementError&gt;&gt; RevokeFlowEntitlementAsResult(RevokeFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1488,6 +2079,34 @@ catch (ApiException<UpdateFlowEntitlementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Entitlements.UpdateFlowEntitlementAsResult(new UpdateFlowEntitlementRequest
+{
+    EntitlementArn = "some example string",
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowEntitlementResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1506,6 +2125,8 @@ catch (ApiException<UpdateFlowEntitlementError> ex)
 **OnSuccess**: <code>[UpdateFlowEntitlementResponse](src/AmazonMediaconnect/Models/UpdateFlowEntitlementResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowEntitlementError](src/AmazonMediaconnect/Errors/UpdateFlowEntitlementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowEntitlementResponse, UpdateFlowEntitlementError&gt;&gt; UpdateFlowEntitlementAsResult(UpdateFlowEntitlementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1561,6 +2182,33 @@ catch (ApiException<AddFlowMediaStreamsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.AddFlowMediaStreamsAsResult(new AddFlowMediaStreamsRequest
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowMediaStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1579,6 +2227,8 @@ catch (ApiException<AddFlowMediaStreamsError> ex)
 **OnSuccess**: <code>[AddFlowMediaStreamsResponse](src/AmazonMediaconnect/Models/AddFlowMediaStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowMediaStreamsError](src/AmazonMediaconnect/Errors/AddFlowMediaStreamsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowMediaStreamsResponse, AddFlowMediaStreamsError&gt;&gt; AddFlowMediaStreamsAsResult(AddFlowMediaStreamsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1627,6 +2277,30 @@ catch (ApiException<AddFlowOutputsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.AddFlowOutputsAsResult(new AddFlowOutputsRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1645,6 +2319,8 @@ catch (ApiException<AddFlowOutputsError> ex)
 **OnSuccess**: <code>[AddFlowOutputsResponse](src/AmazonMediaconnect/Models/AddFlowOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowOutputsError](src/AmazonMediaconnect/Errors/AddFlowOutputsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowOutputsResponse, AddFlowOutputsError&gt;&gt; AddFlowOutputsAsResult(AddFlowOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1693,6 +2369,30 @@ catch (ApiException<AddFlowSourcesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.AddFlowSourcesAsResult(new AddFlowSourcesRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1711,6 +2411,8 @@ catch (ApiException<AddFlowSourcesError> ex)
 **OnSuccess**: <code>[AddFlowSourcesResponse](src/AmazonMediaconnect/Models/AddFlowSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowSourcesError](src/AmazonMediaconnect/Errors/AddFlowSourcesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowSourcesResponse, AddFlowSourcesError&gt;&gt; AddFlowSourcesAsResult(AddFlowSourcesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1762,6 +2464,33 @@ catch (ApiException<AddFlowVpcInterfacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.AddFlowVpcInterfacesAsResult(new AddFlowVpcInterfacesRequest
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowVpcInterfacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1780,6 +2509,8 @@ catch (ApiException<AddFlowVpcInterfacesError> ex)
 **OnSuccess**: <code>[AddFlowVpcInterfacesResponse](src/AmazonMediaconnect/Models/AddFlowVpcInterfacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowVpcInterfacesError](src/AmazonMediaconnect/Errors/AddFlowVpcInterfacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowVpcInterfacesResponse, AddFlowVpcInterfacesError&gt;&gt; AddFlowVpcInterfacesAsResult(AddFlowVpcInterfacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1828,6 +2559,30 @@ catch (ApiException<CreateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.CreateFlowAsResult(new CreateFlowRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1846,6 +2601,8 @@ catch (ApiException<CreateFlowError> ex)
 **OnSuccess**: <code>[CreateFlowResponse](src/AmazonMediaconnect/Models/CreateFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateFlowError](src/AmazonMediaconnect/Errors/CreateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateFlowResponse, CreateFlowError&gt;&gt; CreateFlowAsResult(CreateFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1894,6 +2651,30 @@ catch (ApiException<DeleteFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.DeleteFlowAsResult(new DeleteFlowRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1912,6 +2693,8 @@ catch (ApiException<DeleteFlowError> ex)
 **OnSuccess**: <code>[DeleteFlowResponse](src/AmazonMediaconnect/Models/DeleteFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteFlowError](src/AmazonMediaconnect/Errors/DeleteFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteFlowResponse, DeleteFlowError&gt;&gt; DeleteFlowAsResult(DeleteFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1960,6 +2743,30 @@ catch (ApiException<DescribeFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.DescribeFlowAsResult(new DescribeFlowRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1978,6 +2785,8 @@ catch (ApiException<DescribeFlowError> ex)
 **OnSuccess**: <code>[DescribeFlowResponse](src/AmazonMediaconnect/Models/DescribeFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeFlowError](src/AmazonMediaconnect/Errors/DescribeFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFlowResponse, DescribeFlowError&gt;&gt; DescribeFlowAsResult(DescribeFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2029,6 +2838,33 @@ catch (ApiException<GrantFlowEntitlements2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.GrantFlowEntitlements2AsResult(new GrantFlowEntitlements2Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GrantFlowEntitlementsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2047,6 +2883,8 @@ catch (ApiException<GrantFlowEntitlements2Error> ex)
 **OnSuccess**: <code>[GrantFlowEntitlementsResponse](src/AmazonMediaconnect/Models/GrantFlowEntitlementsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GrantFlowEntitlements2Error](src/AmazonMediaconnect/Errors/GrantFlowEntitlements2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GrantFlowEntitlementsResponse, GrantFlowEntitlements2Error&gt;&gt; GrantFlowEntitlements2AsResult(GrantFlowEntitlements2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2095,6 +2933,30 @@ catch (ApiException<ListFlowsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.ListFlowsAsResult(new ListFlowsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListFlowsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2113,6 +2975,8 @@ catch (ApiException<ListFlowsError> ex)
 **OnSuccess**: <code>[ListFlowsResponse](src/AmazonMediaconnect/Models/ListFlowsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListFlowsError](src/AmazonMediaconnect/Errors/ListFlowsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListFlowsResponse, ListFlowsError&gt;&gt; ListFlowsAsResult(ListFlowsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2165,6 +3029,34 @@ catch (ApiException<RemoveFlowMediaStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.RemoveFlowMediaStreamAsResult(new RemoveFlowMediaStreamRequest
+{
+    FlowArn = "some example string",
+    MediaStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowMediaStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2183,6 +3075,8 @@ catch (ApiException<RemoveFlowMediaStreamError> ex)
 **OnSuccess**: <code>[RemoveFlowMediaStreamResponse](src/AmazonMediaconnect/Models/RemoveFlowMediaStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowMediaStreamError](src/AmazonMediaconnect/Errors/RemoveFlowMediaStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowMediaStreamResponse, RemoveFlowMediaStreamError&gt;&gt; RemoveFlowMediaStreamAsResult(RemoveFlowMediaStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2235,6 +3129,34 @@ catch (ApiException<RemoveFlowOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.RemoveFlowOutputAsResult(new RemoveFlowOutputRequest
+{
+    FlowArn = "some example string",
+    OutputArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2253,6 +3175,8 @@ catch (ApiException<RemoveFlowOutputError> ex)
 **OnSuccess**: <code>[RemoveFlowOutputResponse](src/AmazonMediaconnect/Models/RemoveFlowOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowOutputError](src/AmazonMediaconnect/Errors/RemoveFlowOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowOutputResponse, RemoveFlowOutputError&gt;&gt; RemoveFlowOutputAsResult(RemoveFlowOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2305,6 +3229,34 @@ catch (ApiException<RemoveFlowSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.RemoveFlowSourceAsResult(new RemoveFlowSourceRequest
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2323,6 +3275,8 @@ catch (ApiException<RemoveFlowSourceError> ex)
 **OnSuccess**: <code>[RemoveFlowSourceResponse](src/AmazonMediaconnect/Models/RemoveFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowSourceError](src/AmazonMediaconnect/Errors/RemoveFlowSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowSourceResponse, RemoveFlowSourceError&gt;&gt; RemoveFlowSourceAsResult(RemoveFlowSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2375,6 +3329,34 @@ catch (ApiException<RemoveFlowVpcInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.RemoveFlowVpcInterfaceAsResult(new RemoveFlowVpcInterfaceRequest
+{
+    FlowArn = "some example string",
+    VpcInterfaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowVpcInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2393,6 +3375,8 @@ catch (ApiException<RemoveFlowVpcInterfaceError> ex)
 **OnSuccess**: <code>[RemoveFlowVpcInterfaceResponse](src/AmazonMediaconnect/Models/RemoveFlowVpcInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowVpcInterfaceError](src/AmazonMediaconnect/Errors/RemoveFlowVpcInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowVpcInterfaceResponse, RemoveFlowVpcInterfaceError&gt;&gt; RemoveFlowVpcInterfaceAsResult(RemoveFlowVpcInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2445,6 +3429,34 @@ catch (ApiException<RevokeFlowEntitlement2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.RevokeFlowEntitlement2AsResult(new RevokeFlowEntitlement2Request
+{
+    EntitlementArn = "some example string",
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RevokeFlowEntitlementResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2463,6 +3475,8 @@ catch (ApiException<RevokeFlowEntitlement2Error> ex)
 **OnSuccess**: <code>[RevokeFlowEntitlementResponse](src/AmazonMediaconnect/Models/RevokeFlowEntitlementResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RevokeFlowEntitlement2Error](src/AmazonMediaconnect/Errors/RevokeFlowEntitlement2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RevokeFlowEntitlementResponse, RevokeFlowEntitlement2Error&gt;&gt; RevokeFlowEntitlement2AsResult(RevokeFlowEntitlement2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2511,6 +3525,30 @@ catch (ApiException<StartFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.StartFlowAsResult(new StartFlowRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2529,6 +3567,8 @@ catch (ApiException<StartFlowError> ex)
 **OnSuccess**: <code>[StartFlowResponse](src/AmazonMediaconnect/Models/StartFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StartFlowError](src/AmazonMediaconnect/Errors/StartFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartFlowResponse, StartFlowError&gt;&gt; StartFlowAsResult(StartFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2577,6 +3617,30 @@ catch (ApiException<StopFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.StopFlowAsResult(new StopFlowRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2595,6 +3659,8 @@ catch (ApiException<StopFlowError> ex)
 **OnSuccess**: <code>[StopFlowResponse](src/AmazonMediaconnect/Models/StopFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StopFlowError](src/AmazonMediaconnect/Errors/StopFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopFlowResponse, StopFlowError&gt;&gt; StopFlowAsResult(StopFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2643,6 +3709,30 @@ catch (ApiException<UpdateFlowError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowAsResult(new UpdateFlowRequest { FlowArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2661,6 +3751,8 @@ catch (ApiException<UpdateFlowError> ex)
 **OnSuccess**: <code>[UpdateFlowResponse](src/AmazonMediaconnect/Models/UpdateFlowResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowError](src/AmazonMediaconnect/Errors/UpdateFlowError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowResponse, UpdateFlowError&gt;&gt; UpdateFlowAsResult(UpdateFlowRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2713,6 +3805,34 @@ catch (ApiException<UpdateFlowEntitlement2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowEntitlement2AsResult(new UpdateFlowEntitlement2Request
+{
+    EntitlementArn = "some example string",
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowEntitlementResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2731,6 +3851,8 @@ catch (ApiException<UpdateFlowEntitlement2Error> ex)
 **OnSuccess**: <code>[UpdateFlowEntitlementResponse](src/AmazonMediaconnect/Models/UpdateFlowEntitlementResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowEntitlement2Error](src/AmazonMediaconnect/Errors/UpdateFlowEntitlement2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowEntitlementResponse, UpdateFlowEntitlement2Error&gt;&gt; UpdateFlowEntitlement2AsResult(UpdateFlowEntitlement2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2783,6 +3905,34 @@ catch (ApiException<UpdateFlowMediaStreamError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowMediaStreamAsResult(new UpdateFlowMediaStreamRequest
+{
+    FlowArn = "some example string",
+    MediaStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowMediaStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2801,6 +3951,8 @@ catch (ApiException<UpdateFlowMediaStreamError> ex)
 **OnSuccess**: <code>[UpdateFlowMediaStreamResponse](src/AmazonMediaconnect/Models/UpdateFlowMediaStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowMediaStreamError](src/AmazonMediaconnect/Errors/UpdateFlowMediaStreamError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowMediaStreamResponse, UpdateFlowMediaStreamError&gt;&gt; UpdateFlowMediaStreamAsResult(UpdateFlowMediaStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2853,6 +4005,34 @@ catch (ApiException<UpdateFlowOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowOutputAsResult(new UpdateFlowOutputRequest
+{
+    FlowArn = "some example string",
+    OutputArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2871,6 +4051,8 @@ catch (ApiException<UpdateFlowOutputError> ex)
 **OnSuccess**: <code>[UpdateFlowOutputResponse](src/AmazonMediaconnect/Models/UpdateFlowOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowOutputError](src/AmazonMediaconnect/Errors/UpdateFlowOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowOutputResponse, UpdateFlowOutputError&gt;&gt; UpdateFlowOutputAsResult(UpdateFlowOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2923,6 +4105,34 @@ catch (ApiException<UpdateFlowSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Flows.UpdateFlowSourceAsResult(new UpdateFlowSourceRequest
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2941,6 +4151,8 @@ catch (ApiException<UpdateFlowSourceError> ex)
 **OnSuccess**: <code>[UpdateFlowSourceResponse](src/AmazonMediaconnect/Models/UpdateFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowSourceError](src/AmazonMediaconnect/Errors/UpdateFlowSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowSourceResponse, UpdateFlowSourceError&gt;&gt; UpdateFlowSourceAsResult(UpdateFlowSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2996,6 +4208,33 @@ catch (ApiException<DeregisterGatewayInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayInstances.DeregisterGatewayInstanceAsResult(new DeregisterGatewayInstanceRequest
+{
+    GatewayInstanceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterGatewayInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3014,6 +4253,8 @@ catch (ApiException<DeregisterGatewayInstanceError> ex)
 **OnSuccess**: <code>[DeregisterGatewayInstanceResponse](src/AmazonMediaconnect/Models/DeregisterGatewayInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeregisterGatewayInstanceError](src/AmazonMediaconnect/Errors/DeregisterGatewayInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterGatewayInstanceResponse, DeregisterGatewayInstanceError&gt;&gt; DeregisterGatewayInstanceAsResult(DeregisterGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3065,6 +4306,33 @@ catch (ApiException<DescribeGatewayInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayInstances.DescribeGatewayInstanceAsResult(new DescribeGatewayInstanceRequest
+{
+    GatewayInstanceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeGatewayInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3083,6 +4351,8 @@ catch (ApiException<DescribeGatewayInstanceError> ex)
 **OnSuccess**: <code>[DescribeGatewayInstanceResponse](src/AmazonMediaconnect/Models/DescribeGatewayInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayInstanceError](src/AmazonMediaconnect/Errors/DescribeGatewayInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeGatewayInstanceResponse, DescribeGatewayInstanceError&gt;&gt; DescribeGatewayInstanceAsResult(DescribeGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3131,6 +4401,30 @@ catch (ApiException<ListGatewayInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayInstances.ListGatewayInstancesAsResult(new ListGatewayInstancesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGatewayInstancesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3149,6 +4443,8 @@ catch (ApiException<ListGatewayInstancesError> ex)
 **OnSuccess**: <code>[ListGatewayInstancesResponse](src/AmazonMediaconnect/Models/ListGatewayInstancesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListGatewayInstancesError](src/AmazonMediaconnect/Errors/ListGatewayInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGatewayInstancesResponse, ListGatewayInstancesError&gt;&gt; ListGatewayInstancesAsResult(ListGatewayInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3200,6 +4496,33 @@ catch (ApiException<UpdateGatewayInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.GatewayInstances.UpdateGatewayInstanceAsResult(new UpdateGatewayInstanceRequest
+{
+    GatewayInstanceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateGatewayInstanceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3218,6 +4541,8 @@ catch (ApiException<UpdateGatewayInstanceError> ex)
 **OnSuccess**: <code>[UpdateGatewayInstanceResponse](src/AmazonMediaconnect/Models/UpdateGatewayInstanceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateGatewayInstanceError](src/AmazonMediaconnect/Errors/UpdateGatewayInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateGatewayInstanceResponse, UpdateGatewayInstanceError&gt;&gt; UpdateGatewayInstanceAsResult(UpdateGatewayInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3270,6 +4595,30 @@ catch (ApiException<CreateGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.CreateGatewayAsResult(new CreateGatewayRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateGatewayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3288,6 +4637,8 @@ catch (ApiException<CreateGatewayError> ex)
 **OnSuccess**: <code>[CreateGatewayResponse](src/AmazonMediaconnect/Models/CreateGatewayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateGatewayError](src/AmazonMediaconnect/Errors/CreateGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateGatewayResponse, CreateGatewayError&gt;&gt; CreateGatewayAsResult(CreateGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3336,6 +4687,33 @@ catch (ApiException<DeleteGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.DeleteGatewayAsResult(new DeleteGatewayRequest
+{
+    GatewayArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteGatewayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3354,6 +4732,8 @@ catch (ApiException<DeleteGatewayError> ex)
 **OnSuccess**: <code>[DeleteGatewayResponse](src/AmazonMediaconnect/Models/DeleteGatewayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteGatewayError](src/AmazonMediaconnect/Errors/DeleteGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteGatewayResponse, DeleteGatewayError&gt;&gt; DeleteGatewayAsResult(DeleteGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3405,6 +4785,33 @@ catch (ApiException<DescribeGatewayError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.DescribeGatewayAsResult(new DescribeGatewayRequest
+{
+    GatewayArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeGatewayResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3423,6 +4830,8 @@ catch (ApiException<DescribeGatewayError> ex)
 **OnSuccess**: <code>[DescribeGatewayResponse](src/AmazonMediaconnect/Models/DescribeGatewayResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeGatewayError](src/AmazonMediaconnect/Errors/DescribeGatewayError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeGatewayResponse, DescribeGatewayError&gt;&gt; DescribeGatewayAsResult(DescribeGatewayRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3471,6 +4880,30 @@ catch (ApiException<ListGatewaysError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Gateways.ListGatewaysAsResult(new ListGatewaysRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListGatewaysResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3489,6 +4922,8 @@ catch (ApiException<ListGatewaysError> ex)
 **OnSuccess**: <code>[ListGatewaysResponse](src/AmazonMediaconnect/Models/ListGatewaysResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListGatewaysError](src/AmazonMediaconnect/Errors/ListGatewaysError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListGatewaysResponse, ListGatewaysError&gt;&gt; ListGatewaysAsResult(ListGatewaysRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3544,6 +4979,33 @@ catch (ApiException<AddFlowMediaStreams2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Mediastreams.AddFlowMediaStreams2AsResult(new AddFlowMediaStreams2Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowMediaStreamsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3562,6 +5024,8 @@ catch (ApiException<AddFlowMediaStreams2Error> ex)
 **OnSuccess**: <code>[AddFlowMediaStreamsResponse](src/AmazonMediaconnect/Models/AddFlowMediaStreamsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowMediaStreams2Error](src/AmazonMediaconnect/Errors/AddFlowMediaStreams2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowMediaStreamsResponse, AddFlowMediaStreams2Error&gt;&gt; AddFlowMediaStreams2AsResult(AddFlowMediaStreams2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3614,6 +5078,34 @@ catch (ApiException<RemoveFlowMediaStream2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Mediastreams.RemoveFlowMediaStream2AsResult(new RemoveFlowMediaStream2Request
+{
+    FlowArn = "some example string",
+    MediaStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowMediaStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3632,6 +5124,8 @@ catch (ApiException<RemoveFlowMediaStream2Error> ex)
 **OnSuccess**: <code>[RemoveFlowMediaStreamResponse](src/AmazonMediaconnect/Models/RemoveFlowMediaStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowMediaStream2Error](src/AmazonMediaconnect/Errors/RemoveFlowMediaStream2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowMediaStreamResponse, RemoveFlowMediaStream2Error&gt;&gt; RemoveFlowMediaStream2AsResult(RemoveFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3684,6 +5178,34 @@ catch (ApiException<UpdateFlowMediaStream2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Mediastreams.UpdateFlowMediaStream2AsResult(new UpdateFlowMediaStream2Request
+{
+    FlowArn = "some example string",
+    MediaStreamName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowMediaStreamResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3702,6 +5224,8 @@ catch (ApiException<UpdateFlowMediaStream2Error> ex)
 **OnSuccess**: <code>[UpdateFlowMediaStreamResponse](src/AmazonMediaconnect/Models/UpdateFlowMediaStreamResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowMediaStream2Error](src/AmazonMediaconnect/Errors/UpdateFlowMediaStream2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowMediaStreamResponse, UpdateFlowMediaStream2Error&gt;&gt; UpdateFlowMediaStream2AsResult(UpdateFlowMediaStream2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3757,6 +5281,33 @@ catch (ApiException<DescribeOfferingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offerings.DescribeOfferingAsResult(new DescribeOfferingRequest
+{
+    OfferingArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeOfferingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3775,6 +5326,8 @@ catch (ApiException<DescribeOfferingError> ex)
 **OnSuccess**: <code>[DescribeOfferingResponse](src/AmazonMediaconnect/Models/DescribeOfferingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeOfferingError](src/AmazonMediaconnect/Errors/DescribeOfferingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeOfferingResponse, DescribeOfferingError&gt;&gt; DescribeOfferingAsResult(DescribeOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3823,6 +5376,30 @@ catch (ApiException<ListOfferingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offerings.ListOfferingsAsResult(new ListOfferingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListOfferingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3841,6 +5418,8 @@ catch (ApiException<ListOfferingsError> ex)
 **OnSuccess**: <code>[ListOfferingsResponse](src/AmazonMediaconnect/Models/ListOfferingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListOfferingsError](src/AmazonMediaconnect/Errors/ListOfferingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListOfferingsResponse, ListOfferingsError&gt;&gt; ListOfferingsAsResult(ListOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3892,6 +5471,33 @@ catch (ApiException<PurchaseOfferingError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Offerings.PurchaseOfferingAsResult(new PurchaseOfferingRequest
+{
+    OfferingArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type PurchaseOfferingResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3910,6 +5516,8 @@ catch (ApiException<PurchaseOfferingError> ex)
 **OnSuccess**: <code>[PurchaseOfferingResponse](src/AmazonMediaconnect/Models/PurchaseOfferingResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[PurchaseOfferingError](src/AmazonMediaconnect/Errors/PurchaseOfferingError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;PurchaseOfferingResponse, PurchaseOfferingError&gt;&gt; PurchaseOfferingAsResult(PurchaseOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3965,6 +5573,33 @@ catch (ApiException<AddFlowVpcInterfaces2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AddFlowVpcInterfaces2AsResult(new AddFlowVpcInterfaces2Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowVpcInterfacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3983,6 +5618,8 @@ catch (ApiException<AddFlowVpcInterfaces2Error> ex)
 **OnSuccess**: <code>[AddFlowVpcInterfacesResponse](src/AmazonMediaconnect/Models/AddFlowVpcInterfacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowVpcInterfaces2Error](src/AmazonMediaconnect/Errors/AddFlowVpcInterfaces2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowVpcInterfacesResponse, AddFlowVpcInterfaces2Error&gt;&gt; AddFlowVpcInterfaces2AsResult(AddFlowVpcInterfaces2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4034,6 +5671,33 @@ catch (ApiException<BatchGetRouterInputApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetRouterInputAsResult(new BatchGetRouterInputRequest
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4052,6 +5716,8 @@ catch (ApiException<BatchGetRouterInputApiError> ex)
 **OnSuccess**: <code>[BatchGetRouterInputResponse](src/AmazonMediaconnect/Models/BatchGetRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterInputApiError](src/AmazonMediaconnect/Errors/BatchGetRouterInputApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterInputResponse, BatchGetRouterInputApiError&gt;&gt; BatchGetRouterInputAsResult(BatchGetRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4103,6 +5769,33 @@ catch (ApiException<BatchGetRouterNetworkInterfaceApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetRouterNetworkInterfaceAsResult(new BatchGetRouterNetworkInterfaceRequest
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4121,6 +5814,8 @@ catch (ApiException<BatchGetRouterNetworkInterfaceApiError> ex)
 **OnSuccess**: <code>[BatchGetRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/BatchGetRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterNetworkInterfaceApiError](src/AmazonMediaconnect/Errors/BatchGetRouterNetworkInterfaceApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterNetworkInterfaceResponse, BatchGetRouterNetworkInterfaceApiError&gt;&gt; BatchGetRouterNetworkInterfaceAsResult(BatchGetRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4172,6 +5867,33 @@ catch (ApiException<BatchGetRouterOutputApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetRouterOutputAsResult(new BatchGetRouterOutputRequest
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4190,6 +5912,8 @@ catch (ApiException<BatchGetRouterOutputApiError> ex)
 **OnSuccess**: <code>[BatchGetRouterOutputResponse](src/AmazonMediaconnect/Models/BatchGetRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterOutputApiError](src/AmazonMediaconnect/Errors/BatchGetRouterOutputApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterOutputResponse, BatchGetRouterOutputApiError&gt;&gt; BatchGetRouterOutputAsResult(BatchGetRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4241,6 +5965,33 @@ catch (ApiException<BatchGetSourceEndpointApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchGetSourceEndpointAsResult(new BatchGetSourceEndpointRequest
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4259,6 +6010,8 @@ catch (ApiException<BatchGetSourceEndpointApiError> ex)
 **OnSuccess**: <code>[BatchGetSourceEndpointResponse](src/AmazonMediaconnect/Models/BatchGetSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetSourceEndpointApiError](src/AmazonMediaconnect/Errors/BatchGetSourceEndpointApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetSourceEndpointResponse, BatchGetSourceEndpointApiError&gt;&gt; BatchGetSourceEndpointAsResult(BatchGetSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4310,6 +6063,33 @@ catch (ApiException<ConnectEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ConnectEndpointsAsResult(new ConnectEndpointsRequest
+{
+    DestinationEndpointArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ConnectEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4328,6 +6108,8 @@ catch (ApiException<ConnectEndpointsError> ex)
 **OnSuccess**: <code>[ConnectEndpointsResponse](src/AmazonMediaconnect/Models/ConnectEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ConnectEndpointsError](src/AmazonMediaconnect/Errors/ConnectEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ConnectEndpointsResponse, ConnectEndpointsError&gt;&gt; ConnectEndpointsAsResult(ConnectEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4379,6 +6161,33 @@ catch (ApiException<DescribeFlowSourceMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeFlowSourceMetadataAsResult(new DescribeFlowSourceMetadataRequest
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFlowSourceMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4397,6 +6206,8 @@ catch (ApiException<DescribeFlowSourceMetadataError> ex)
 **OnSuccess**: <code>[DescribeFlowSourceMetadataResponse](src/AmazonMediaconnect/Models/DescribeFlowSourceMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeFlowSourceMetadataError](src/AmazonMediaconnect/Errors/DescribeFlowSourceMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFlowSourceMetadataResponse, DescribeFlowSourceMetadataError&gt;&gt; DescribeFlowSourceMetadataAsResult(DescribeFlowSourceMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4448,6 +6259,33 @@ catch (ApiException<DescribeFlowSourceThumbnailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeFlowSourceThumbnailAsResult(new DescribeFlowSourceThumbnailRequest
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeFlowSourceThumbnailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4466,6 +6304,8 @@ catch (ApiException<DescribeFlowSourceThumbnailError> ex)
 **OnSuccess**: <code>[DescribeFlowSourceThumbnailResponse](src/AmazonMediaconnect/Models/DescribeFlowSourceThumbnailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeFlowSourceThumbnailError](src/AmazonMediaconnect/Errors/DescribeFlowSourceThumbnailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeFlowSourceThumbnailResponse, DescribeFlowSourceThumbnailError&gt;&gt; DescribeFlowSourceThumbnailAsResult(DescribeFlowSourceThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4517,6 +6357,33 @@ catch (ApiException<DisconnectEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisconnectEndpointsAsResult(new DisconnectEndpointsRequest
+{
+    DestinationEndpointArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisconnectEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4535,6 +6402,8 @@ catch (ApiException<DisconnectEndpointsError> ex)
 **OnSuccess**: <code>[DisconnectEndpointsResponse](src/AmazonMediaconnect/Models/DisconnectEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DisconnectEndpointsError](src/AmazonMediaconnect/Errors/DisconnectEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisconnectEndpointsResponse, DisconnectEndpointsError&gt;&gt; DisconnectEndpointsAsResult(DisconnectEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4586,6 +6455,33 @@ catch (ApiException<GetRouterInputSourceMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRouterInputSourceMetadataAsResult(new GetRouterInputSourceMetadataRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRouterInputSourceMetadataResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4604,6 +6500,8 @@ catch (ApiException<GetRouterInputSourceMetadataError> ex)
 **OnSuccess**: <code>[GetRouterInputSourceMetadataResponse](src/AmazonMediaconnect/Models/GetRouterInputSourceMetadataResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetRouterInputSourceMetadataError](src/AmazonMediaconnect/Errors/GetRouterInputSourceMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRouterInputSourceMetadataResponse, GetRouterInputSourceMetadataError&gt;&gt; GetRouterInputSourceMetadataAsResult(GetRouterInputSourceMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4655,6 +6553,33 @@ catch (ApiException<GetRouterInputThumbnailError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetRouterInputThumbnailAsResult(new GetRouterInputThumbnailRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRouterInputThumbnailResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4673,6 +6598,8 @@ catch (ApiException<GetRouterInputThumbnailError> ex)
 **OnSuccess**: <code>[GetRouterInputThumbnailResponse](src/AmazonMediaconnect/Models/GetRouterInputThumbnailResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetRouterInputThumbnailError](src/AmazonMediaconnect/Errors/GetRouterInputThumbnailError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRouterInputThumbnailResponse, GetRouterInputThumbnailError&gt;&gt; GetRouterInputThumbnailAsResult(GetRouterInputThumbnailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4721,6 +6648,30 @@ catch (ApiException<ListRouterInputsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRouterInputsAsResult(new ListRouterInputsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterInputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4739,6 +6690,8 @@ catch (ApiException<ListRouterInputsError> ex)
 **OnSuccess**: <code>[ListRouterInputsResponse](src/AmazonMediaconnect/Models/ListRouterInputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterInputsError](src/AmazonMediaconnect/Errors/ListRouterInputsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterInputsResponse, ListRouterInputsError&gt;&gt; ListRouterInputsAsResult(ListRouterInputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4787,6 +6740,30 @@ catch (ApiException<ListRouterNetworkInterfacesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRouterNetworkInterfacesAsResult(new ListRouterNetworkInterfacesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterNetworkInterfacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4805,6 +6782,8 @@ catch (ApiException<ListRouterNetworkInterfacesError> ex)
 **OnSuccess**: <code>[ListRouterNetworkInterfacesResponse](src/AmazonMediaconnect/Models/ListRouterNetworkInterfacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterNetworkInterfacesError](src/AmazonMediaconnect/Errors/ListRouterNetworkInterfacesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterNetworkInterfacesResponse, ListRouterNetworkInterfacesError&gt;&gt; ListRouterNetworkInterfacesAsResult(ListRouterNetworkInterfacesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4853,6 +6832,30 @@ catch (ApiException<ListRouterOutputsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListRouterOutputsAsResult(new ListRouterOutputsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4871,6 +6874,8 @@ catch (ApiException<ListRouterOutputsError> ex)
 **OnSuccess**: <code>[ListRouterOutputsResponse](src/AmazonMediaconnect/Models/ListRouterOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterOutputsError](src/AmazonMediaconnect/Errors/ListRouterOutputsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterOutputsResponse, ListRouterOutputsError&gt;&gt; ListRouterOutputsAsResult(ListRouterOutputsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4919,6 +6924,30 @@ catch (ApiException<ListSourceEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSourceEndpointsAsResult(new ListSourceEndpointsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSourceEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4937,6 +6966,8 @@ catch (ApiException<ListSourceEndpointsError> ex)
 **OnSuccess**: <code>[ListSourceEndpointsResponse](src/AmazonMediaconnect/Models/ListSourceEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListSourceEndpointsError](src/AmazonMediaconnect/Errors/ListSourceEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSourceEndpointsResponse, ListSourceEndpointsError&gt;&gt; ListSourceEndpointsAsResult(ListSourceEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4989,6 +7020,34 @@ catch (ApiException<RemoveFlowVpcInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RemoveFlowVpcInterface2AsResult(new RemoveFlowVpcInterface2Request
+{
+    FlowArn = "some example string",
+    VpcInterfaceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowVpcInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5007,6 +7066,8 @@ catch (ApiException<RemoveFlowVpcInterface2Error> ex)
 **OnSuccess**: <code>[RemoveFlowVpcInterfaceResponse](src/AmazonMediaconnect/Models/RemoveFlowVpcInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowVpcInterface2Error](src/AmazonMediaconnect/Errors/RemoveFlowVpcInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowVpcInterfaceResponse, RemoveFlowVpcInterface2Error&gt;&gt; RemoveFlowVpcInterface2AsResult(RemoveFlowVpcInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5058,6 +7119,33 @@ catch (ApiException<UpdateBridgeState2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateBridgeState2AsResult(new UpdateBridgeState2Request
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeStateResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5076,6 +7164,8 @@ catch (ApiException<UpdateBridgeState2Error> ex)
 **OnSuccess**: <code>[UpdateBridgeStateResponse](src/AmazonMediaconnect/Models/UpdateBridgeStateResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeState2Error](src/AmazonMediaconnect/Errors/UpdateBridgeState2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeStateResponse, UpdateBridgeState2Error&gt;&gt; UpdateBridgeState2AsResult(UpdateBridgeState2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5131,6 +7221,33 @@ catch (ApiException<AddBridgeOutputs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.AddBridgeOutputs2AsResult(new AddBridgeOutputs2Request
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddBridgeOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5149,6 +7266,8 @@ catch (ApiException<AddBridgeOutputs2Error> ex)
 **OnSuccess**: <code>[AddBridgeOutputsResponse](src/AmazonMediaconnect/Models/AddBridgeOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddBridgeOutputs2Error](src/AmazonMediaconnect/Errors/AddBridgeOutputs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddBridgeOutputsResponse, AddBridgeOutputs2Error&gt;&gt; AddBridgeOutputs2AsResult(AddBridgeOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5197,6 +7316,33 @@ catch (ApiException<AddFlowOutputs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.AddFlowOutputs2AsResult(new AddFlowOutputs2Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5215,6 +7361,8 @@ catch (ApiException<AddFlowOutputs2Error> ex)
 **OnSuccess**: <code>[AddFlowOutputsResponse](src/AmazonMediaconnect/Models/AddFlowOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowOutputs2Error](src/AmazonMediaconnect/Errors/AddFlowOutputs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowOutputsResponse, AddFlowOutputs2Error&gt;&gt; AddFlowOutputs2AsResult(AddFlowOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5267,6 +7415,34 @@ catch (ApiException<RemoveBridgeOutput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.RemoveBridgeOutput2AsResult(new RemoveBridgeOutput2Request
+{
+    BridgeArn = "some example string",
+    OutputName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveBridgeOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5285,6 +7461,8 @@ catch (ApiException<RemoveBridgeOutput2Error> ex)
 **OnSuccess**: <code>[RemoveBridgeOutputResponse](src/AmazonMediaconnect/Models/RemoveBridgeOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveBridgeOutput2Error](src/AmazonMediaconnect/Errors/RemoveBridgeOutput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveBridgeOutputResponse, RemoveBridgeOutput2Error&gt;&gt; RemoveBridgeOutput2AsResult(RemoveBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5337,6 +7515,34 @@ catch (ApiException<RemoveFlowOutput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.RemoveFlowOutput2AsResult(new RemoveFlowOutput2Request
+{
+    FlowArn = "some example string",
+    OutputArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5355,6 +7561,8 @@ catch (ApiException<RemoveFlowOutput2Error> ex)
 **OnSuccess**: <code>[RemoveFlowOutputResponse](src/AmazonMediaconnect/Models/RemoveFlowOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowOutput2Error](src/AmazonMediaconnect/Errors/RemoveFlowOutput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowOutputResponse, RemoveFlowOutput2Error&gt;&gt; RemoveFlowOutput2AsResult(RemoveFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5407,6 +7615,34 @@ catch (ApiException<UpdateBridgeOutput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.UpdateBridgeOutput2AsResult(new UpdateBridgeOutput2Request
+{
+    BridgeArn = "some example string",
+    OutputName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5425,6 +7661,8 @@ catch (ApiException<UpdateBridgeOutput2Error> ex)
 **OnSuccess**: <code>[UpdateBridgeOutputResponse](src/AmazonMediaconnect/Models/UpdateBridgeOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeOutput2Error](src/AmazonMediaconnect/Errors/UpdateBridgeOutput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeOutputResponse, UpdateBridgeOutput2Error&gt;&gt; UpdateBridgeOutput2AsResult(UpdateBridgeOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5477,6 +7715,34 @@ catch (ApiException<UpdateFlowOutput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Outputs.UpdateFlowOutput2AsResult(new UpdateFlowOutput2Request
+{
+    FlowArn = "some example string",
+    OutputArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5495,6 +7761,8 @@ catch (ApiException<UpdateFlowOutput2Error> ex)
 **OnSuccess**: <code>[UpdateFlowOutputResponse](src/AmazonMediaconnect/Models/UpdateFlowOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowOutput2Error](src/AmazonMediaconnect/Errors/UpdateFlowOutput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowOutputResponse, UpdateFlowOutput2Error&gt;&gt; UpdateFlowOutput2AsResult(UpdateFlowOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5550,6 +7818,33 @@ catch (ApiException<DescribeReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reservations.DescribeReservationAsResult(new DescribeReservationRequest
+{
+    ReservationArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribeReservationResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5568,6 +7863,8 @@ catch (ApiException<DescribeReservationError> ex)
 **OnSuccess**: <code>[DescribeReservationResponse](src/AmazonMediaconnect/Models/DescribeReservationResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DescribeReservationError](src/AmazonMediaconnect/Errors/DescribeReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribeReservationResponse, DescribeReservationError&gt;&gt; DescribeReservationAsResult(DescribeReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5616,6 +7913,30 @@ catch (ApiException<ListReservationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reservations.ListReservationsAsResult(new ListReservationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListReservationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5634,6 +7955,8 @@ catch (ApiException<ListReservationsError> ex)
 **OnSuccess**: <code>[ListReservationsResponse](src/AmazonMediaconnect/Models/ListReservationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListReservationsError](src/AmazonMediaconnect/Errors/ListReservationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListReservationsResponse, ListReservationsError&gt;&gt; ListReservationsAsResult(ListReservationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5689,6 +8012,33 @@ catch (ApiException<BatchGetRouterInput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.BatchGetRouterInput2AsResult(new BatchGetRouterInput2Request
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5707,6 +8057,8 @@ catch (ApiException<BatchGetRouterInput2Error> ex)
 **OnSuccess**: <code>[BatchGetRouterInputResponse](src/AmazonMediaconnect/Models/BatchGetRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterInput2Error](src/AmazonMediaconnect/Errors/BatchGetRouterInput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterInputResponse, BatchGetRouterInput2Error&gt;&gt; BatchGetRouterInput2AsResult(BatchGetRouterInput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5755,6 +8107,30 @@ catch (ApiException<CreateRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.CreateRouterInputAsResult(new CreateRouterInputRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5773,6 +8149,8 @@ catch (ApiException<CreateRouterInputError> ex)
 **OnSuccess**: <code>[CreateRouterInputResponse](src/AmazonMediaconnect/Models/CreateRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateRouterInputError](src/AmazonMediaconnect/Errors/CreateRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRouterInputResponse, CreateRouterInputError&gt;&gt; CreateRouterInputAsResult(CreateRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5824,6 +8202,33 @@ catch (ApiException<DeleteRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.DeleteRouterInputAsResult(new DeleteRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5842,6 +8247,8 @@ catch (ApiException<DeleteRouterInputError> ex)
 **OnSuccess**: <code>[DeleteRouterInputResponse](src/AmazonMediaconnect/Models/DeleteRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRouterInputError](src/AmazonMediaconnect/Errors/DeleteRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRouterInputResponse, DeleteRouterInputError&gt;&gt; DeleteRouterInputAsResult(DeleteRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5893,6 +8300,33 @@ catch (ApiException<GetRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.GetRouterInputAsResult(new GetRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5911,6 +8345,8 @@ catch (ApiException<GetRouterInputError> ex)
 **OnSuccess**: <code>[GetRouterInputResponse](src/AmazonMediaconnect/Models/GetRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetRouterInputError](src/AmazonMediaconnect/Errors/GetRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRouterInputResponse, GetRouterInputError&gt;&gt; GetRouterInputAsResult(GetRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5959,6 +8395,30 @@ catch (ApiException<ListRouterInputs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.ListRouterInputs2AsResult(new ListRouterInputs2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterInputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5977,6 +8437,8 @@ catch (ApiException<ListRouterInputs2Error> ex)
 **OnSuccess**: <code>[ListRouterInputsResponse](src/AmazonMediaconnect/Models/ListRouterInputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterInputs2Error](src/AmazonMediaconnect/Errors/ListRouterInputs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterInputsResponse, ListRouterInputs2Error&gt;&gt; ListRouterInputs2AsResult(ListRouterInputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6028,6 +8490,33 @@ catch (ApiException<RestartRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.RestartRouterInputAsResult(new RestartRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RestartRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6046,6 +8535,8 @@ catch (ApiException<RestartRouterInputError> ex)
 **OnSuccess**: <code>[RestartRouterInputResponse](src/AmazonMediaconnect/Models/RestartRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RestartRouterInputError](src/AmazonMediaconnect/Errors/RestartRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RestartRouterInputResponse, RestartRouterInputError&gt;&gt; RestartRouterInputAsResult(RestartRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6097,6 +8588,33 @@ catch (ApiException<StartRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.StartRouterInputAsResult(new StartRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6115,6 +8633,8 @@ catch (ApiException<StartRouterInputError> ex)
 **OnSuccess**: <code>[StartRouterInputResponse](src/AmazonMediaconnect/Models/StartRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StartRouterInputError](src/AmazonMediaconnect/Errors/StartRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartRouterInputResponse, StartRouterInputError&gt;&gt; StartRouterInputAsResult(StartRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6166,6 +8686,33 @@ catch (ApiException<StopRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.StopRouterInputAsResult(new StopRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6184,6 +8731,8 @@ catch (ApiException<StopRouterInputError> ex)
 **OnSuccess**: <code>[StopRouterInputResponse](src/AmazonMediaconnect/Models/StopRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StopRouterInputError](src/AmazonMediaconnect/Errors/StopRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopRouterInputResponse, StopRouterInputError&gt;&gt; StopRouterInputAsResult(StopRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6235,6 +8784,33 @@ catch (ApiException<UpdateRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouterinputApi.UpdateRouterInputAsResult(new UpdateRouterInputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6253,6 +8829,8 @@ catch (ApiException<UpdateRouterInputError> ex)
 **OnSuccess**: <code>[UpdateRouterInputResponse](src/AmazonMediaconnect/Models/UpdateRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRouterInputError](src/AmazonMediaconnect/Errors/UpdateRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRouterInputResponse, UpdateRouterInputError&gt;&gt; UpdateRouterInputAsResult(UpdateRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6306,6 +8884,31 @@ catch (ApiException<BatchGetRouterNetworkInterface2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.BatchGetRouterNetworkInterface2AsResult(
+    new BatchGetRouterNetworkInterface2Request { Arns = ["some example string"] });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6324,6 +8927,8 @@ catch (ApiException<BatchGetRouterNetworkInterface2Error> ex)
 **OnSuccess**: <code>[BatchGetRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/BatchGetRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterNetworkInterface2Error](src/AmazonMediaconnect/Errors/BatchGetRouterNetworkInterface2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterNetworkInterfaceResponse, BatchGetRouterNetworkInterface2Error&gt;&gt; BatchGetRouterNetworkInterface2AsResult(BatchGetRouterNetworkInterface2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6373,6 +8978,31 @@ catch (ApiException<CreateRouterNetworkInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.CreateRouterNetworkInterfaceAsResult(
+    new CreateRouterNetworkInterfaceRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6391,6 +9021,8 @@ catch (ApiException<CreateRouterNetworkInterfaceError> ex)
 **OnSuccess**: <code>[CreateRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/CreateRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateRouterNetworkInterfaceError](src/AmazonMediaconnect/Errors/CreateRouterNetworkInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRouterNetworkInterfaceResponse, CreateRouterNetworkInterfaceError&gt;&gt; CreateRouterNetworkInterfaceAsResult(CreateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6440,6 +9072,31 @@ catch (ApiException<DeleteRouterNetworkInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.DeleteRouterNetworkInterfaceAsResult(
+    new DeleteRouterNetworkInterfaceRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6458,6 +9115,8 @@ catch (ApiException<DeleteRouterNetworkInterfaceError> ex)
 **OnSuccess**: <code>[DeleteRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/DeleteRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRouterNetworkInterfaceError](src/AmazonMediaconnect/Errors/DeleteRouterNetworkInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRouterNetworkInterfaceResponse, DeleteRouterNetworkInterfaceError&gt;&gt; DeleteRouterNetworkInterfaceAsResult(DeleteRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6509,6 +9168,31 @@ catch (ApiException<GetRouterNetworkInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.GetRouterNetworkInterfaceAsResult(
+    new GetRouterNetworkInterfaceRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6527,6 +9211,8 @@ catch (ApiException<GetRouterNetworkInterfaceError> ex)
 **OnSuccess**: <code>[GetRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/GetRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetRouterNetworkInterfaceError](src/AmazonMediaconnect/Errors/GetRouterNetworkInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRouterNetworkInterfaceResponse, GetRouterNetworkInterfaceError&gt;&gt; GetRouterNetworkInterfaceAsResult(GetRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6576,6 +9262,31 @@ catch (ApiException<ListRouterNetworkInterfaces2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.ListRouterNetworkInterfaces2AsResult(
+    new ListRouterNetworkInterfaces2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterNetworkInterfacesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6594,6 +9305,8 @@ catch (ApiException<ListRouterNetworkInterfaces2Error> ex)
 **OnSuccess**: <code>[ListRouterNetworkInterfacesResponse](src/AmazonMediaconnect/Models/ListRouterNetworkInterfacesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterNetworkInterfaces2Error](src/AmazonMediaconnect/Errors/ListRouterNetworkInterfaces2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterNetworkInterfacesResponse, ListRouterNetworkInterfaces2Error&gt;&gt; ListRouterNetworkInterfaces2AsResult(ListRouterNetworkInterfaces2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6643,6 +9356,31 @@ catch (ApiException<UpdateRouterNetworkInterfaceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouternetworkinterfaceApi.UpdateRouterNetworkInterfaceAsResult(
+    new UpdateRouterNetworkInterfaceRequest { Arn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRouterNetworkInterfaceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6661,6 +9399,8 @@ catch (ApiException<UpdateRouterNetworkInterfaceError> ex)
 **OnSuccess**: <code>[UpdateRouterNetworkInterfaceResponse](src/AmazonMediaconnect/Models/UpdateRouterNetworkInterfaceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRouterNetworkInterfaceError](src/AmazonMediaconnect/Errors/UpdateRouterNetworkInterfaceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRouterNetworkInterfaceResponse, UpdateRouterNetworkInterfaceError&gt;&gt; UpdateRouterNetworkInterfaceAsResult(UpdateRouterNetworkInterfaceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6716,6 +9456,33 @@ catch (ApiException<BatchGetRouterOutput2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.BatchGetRouterOutput2AsResult(new BatchGetRouterOutput2Request
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6734,6 +9501,8 @@ catch (ApiException<BatchGetRouterOutput2Error> ex)
 **OnSuccess**: <code>[BatchGetRouterOutputResponse](src/AmazonMediaconnect/Models/BatchGetRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetRouterOutput2Error](src/AmazonMediaconnect/Errors/BatchGetRouterOutput2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetRouterOutputResponse, BatchGetRouterOutput2Error&gt;&gt; BatchGetRouterOutput2AsResult(BatchGetRouterOutput2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6782,6 +9551,30 @@ catch (ApiException<CreateRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.CreateRouterOutputAsResult(new CreateRouterOutputRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6800,6 +9593,8 @@ catch (ApiException<CreateRouterOutputError> ex)
 **OnSuccess**: <code>[CreateRouterOutputResponse](src/AmazonMediaconnect/Models/CreateRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[CreateRouterOutputError](src/AmazonMediaconnect/Errors/CreateRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateRouterOutputResponse, CreateRouterOutputError&gt;&gt; CreateRouterOutputAsResult(CreateRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6851,6 +9646,33 @@ catch (ApiException<DeleteRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.DeleteRouterOutputAsResult(new DeleteRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6869,6 +9691,8 @@ catch (ApiException<DeleteRouterOutputError> ex)
 **OnSuccess**: <code>[DeleteRouterOutputResponse](src/AmazonMediaconnect/Models/DeleteRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeleteRouterOutputError](src/AmazonMediaconnect/Errors/DeleteRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteRouterOutputResponse, DeleteRouterOutputError&gt;&gt; DeleteRouterOutputAsResult(DeleteRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6920,6 +9744,33 @@ catch (ApiException<GetRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.GetRouterOutputAsResult(new GetRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6938,6 +9789,8 @@ catch (ApiException<GetRouterOutputError> ex)
 **OnSuccess**: <code>[GetRouterOutputResponse](src/AmazonMediaconnect/Models/GetRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetRouterOutputError](src/AmazonMediaconnect/Errors/GetRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetRouterOutputResponse, GetRouterOutputError&gt;&gt; GetRouterOutputAsResult(GetRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6986,6 +9839,30 @@ catch (ApiException<ListRouterOutputs2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.ListRouterOutputs2AsResult(new ListRouterOutputs2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListRouterOutputsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7004,6 +9881,8 @@ catch (ApiException<ListRouterOutputs2Error> ex)
 **OnSuccess**: <code>[ListRouterOutputsResponse](src/AmazonMediaconnect/Models/ListRouterOutputsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListRouterOutputs2Error](src/AmazonMediaconnect/Errors/ListRouterOutputs2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListRouterOutputsResponse, ListRouterOutputs2Error&gt;&gt; ListRouterOutputs2AsResult(ListRouterOutputs2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7055,6 +9934,33 @@ catch (ApiException<RestartRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.RestartRouterOutputAsResult(new RestartRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RestartRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7073,6 +9979,8 @@ catch (ApiException<RestartRouterOutputError> ex)
 **OnSuccess**: <code>[RestartRouterOutputResponse](src/AmazonMediaconnect/Models/RestartRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RestartRouterOutputError](src/AmazonMediaconnect/Errors/RestartRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RestartRouterOutputResponse, RestartRouterOutputError&gt;&gt; RestartRouterOutputAsResult(RestartRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7124,6 +10032,33 @@ catch (ApiException<StartRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.StartRouterOutputAsResult(new StartRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7142,6 +10077,8 @@ catch (ApiException<StartRouterOutputError> ex)
 **OnSuccess**: <code>[StartRouterOutputResponse](src/AmazonMediaconnect/Models/StartRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StartRouterOutputError](src/AmazonMediaconnect/Errors/StartRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartRouterOutputResponse, StartRouterOutputError&gt;&gt; StartRouterOutputAsResult(StartRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7193,6 +10130,33 @@ catch (ApiException<StopRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.StopRouterOutputAsResult(new StopRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7211,6 +10175,8 @@ catch (ApiException<StopRouterOutputError> ex)
 **OnSuccess**: <code>[StopRouterOutputResponse](src/AmazonMediaconnect/Models/StopRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[StopRouterOutputError](src/AmazonMediaconnect/Errors/StopRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopRouterOutputResponse, StopRouterOutputError&gt;&gt; StopRouterOutputAsResult(StopRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7262,6 +10228,33 @@ catch (ApiException<TakeRouterInputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.TakeRouterInputAsResult(new TakeRouterInputRequest
+{
+    RouterOutputArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type TakeRouterInputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7280,6 +10273,8 @@ catch (ApiException<TakeRouterInputError> ex)
 **OnSuccess**: <code>[TakeRouterInputResponse](src/AmazonMediaconnect/Models/TakeRouterInputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[TakeRouterInputError](src/AmazonMediaconnect/Errors/TakeRouterInputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;TakeRouterInputResponse, TakeRouterInputError&gt;&gt; TakeRouterInputAsResult(TakeRouterInputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7331,6 +10326,33 @@ catch (ApiException<UpdateRouterOutputError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.RouteroutputApi.UpdateRouterOutputAsResult(new UpdateRouterOutputRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateRouterOutputResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7349,6 +10371,8 @@ catch (ApiException<UpdateRouterOutputError> ex)
 **OnSuccess**: <code>[UpdateRouterOutputResponse](src/AmazonMediaconnect/Models/UpdateRouterOutputResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateRouterOutputError](src/AmazonMediaconnect/Errors/UpdateRouterOutputError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateRouterOutputResponse, UpdateRouterOutputError&gt;&gt; UpdateRouterOutputAsResult(UpdateRouterOutputRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7404,6 +10428,33 @@ catch (ApiException<AddFlowSources2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.AddFlowSources2AsResult(new AddFlowSources2Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7422,6 +10473,8 @@ catch (ApiException<AddFlowSources2Error> ex)
 **OnSuccess**: <code>[AddFlowSourcesResponse](src/AmazonMediaconnect/Models/AddFlowSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowSources2Error](src/AmazonMediaconnect/Errors/AddFlowSources2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowSourcesResponse, AddFlowSources2Error&gt;&gt; AddFlowSources2AsResult(AddFlowSources2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7474,6 +10527,34 @@ catch (ApiException<RemoveFlowSource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.RemoveFlowSource2AsResult(new RemoveFlowSource2Request
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7492,6 +10573,8 @@ catch (ApiException<RemoveFlowSource2Error> ex)
 **OnSuccess**: <code>[RemoveFlowSourceResponse](src/AmazonMediaconnect/Models/RemoveFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowSource2Error](src/AmazonMediaconnect/Errors/RemoveFlowSource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowSourceResponse, RemoveFlowSource2Error&gt;&gt; RemoveFlowSource2AsResult(RemoveFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7544,6 +10627,34 @@ catch (ApiException<UpdateFlowSource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceApi.UpdateFlowSource2AsResult(new UpdateFlowSource2Request
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7562,6 +10673,8 @@ catch (ApiException<UpdateFlowSource2Error> ex)
 **OnSuccess**: <code>[UpdateFlowSourceResponse](src/AmazonMediaconnect/Models/UpdateFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowSource2Error](src/AmazonMediaconnect/Errors/UpdateFlowSource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowSourceResponse, UpdateFlowSource2Error&gt;&gt; UpdateFlowSource2AsResult(UpdateFlowSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7617,6 +10730,33 @@ catch (ApiException<BatchGetSourceEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.BatchGetSourceEndpoint2AsResult(new BatchGetSourceEndpoint2Request
+{
+    Arns = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchGetSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7635,6 +10775,8 @@ catch (ApiException<BatchGetSourceEndpoint2Error> ex)
 **OnSuccess**: <code>[BatchGetSourceEndpointResponse](src/AmazonMediaconnect/Models/BatchGetSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[BatchGetSourceEndpoint2Error](src/AmazonMediaconnect/Errors/BatchGetSourceEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchGetSourceEndpointResponse, BatchGetSourceEndpoint2Error&gt;&gt; BatchGetSourceEndpoint2AsResult(BatchGetSourceEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7686,6 +10828,33 @@ catch (ApiException<DeregisterSourceEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.DeregisterSourceEndpointAsResult(new DeregisterSourceEndpointRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7704,6 +10873,8 @@ catch (ApiException<DeregisterSourceEndpointError> ex)
 **OnSuccess**: <code>[DeregisterSourceEndpointResponse](src/AmazonMediaconnect/Models/DeregisterSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[DeregisterSourceEndpointError](src/AmazonMediaconnect/Errors/DeregisterSourceEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterSourceEndpointResponse, DeregisterSourceEndpointError&gt;&gt; DeregisterSourceEndpointAsResult(DeregisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7755,6 +10926,33 @@ catch (ApiException<GetSourceEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.GetSourceEndpointAsResult(new GetSourceEndpointRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7773,6 +10971,8 @@ catch (ApiException<GetSourceEndpointError> ex)
 **OnSuccess**: <code>[GetSourceEndpointResponse](src/AmazonMediaconnect/Models/GetSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[GetSourceEndpointError](src/AmazonMediaconnect/Errors/GetSourceEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSourceEndpointResponse, GetSourceEndpointError&gt;&gt; GetSourceEndpointAsResult(GetSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7821,6 +11021,30 @@ catch (ApiException<ListSourceEndpoints2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.ListSourceEndpoints2AsResult(new ListSourceEndpoints2Request());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListSourceEndpointsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7839,6 +11063,8 @@ catch (ApiException<ListSourceEndpoints2Error> ex)
 **OnSuccess**: <code>[ListSourceEndpointsResponse](src/AmazonMediaconnect/Models/ListSourceEndpointsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListSourceEndpoints2Error](src/AmazonMediaconnect/Errors/ListSourceEndpoints2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListSourceEndpointsResponse, ListSourceEndpoints2Error&gt;&gt; ListSourceEndpoints2AsResult(ListSourceEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7887,6 +11113,30 @@ catch (ApiException<RegisterSourceEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.RegisterSourceEndpointAsResult(new RegisterSourceEndpointRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7905,6 +11155,8 @@ catch (ApiException<RegisterSourceEndpointError> ex)
 **OnSuccess**: <code>[RegisterSourceEndpointResponse](src/AmazonMediaconnect/Models/RegisterSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RegisterSourceEndpointError](src/AmazonMediaconnect/Errors/RegisterSourceEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterSourceEndpointResponse, RegisterSourceEndpointError&gt;&gt; RegisterSourceEndpointAsResult(RegisterSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7956,6 +11208,33 @@ catch (ApiException<UpdateSourceEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SourceendpointApi.UpdateSourceEndpointAsResult(new UpdateSourceEndpointRequest
+{
+    Arn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateSourceEndpointResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7974,6 +11253,8 @@ catch (ApiException<UpdateSourceEndpointError> ex)
 **OnSuccess**: <code>[UpdateSourceEndpointResponse](src/AmazonMediaconnect/Models/UpdateSourceEndpointResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateSourceEndpointError](src/AmazonMediaconnect/Errors/UpdateSourceEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateSourceEndpointResponse, UpdateSourceEndpointError&gt;&gt; UpdateSourceEndpointAsResult(UpdateSourceEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8029,6 +11310,33 @@ catch (ApiException<AddBridgeSources2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.AddBridgeSources2AsResult(new AddBridgeSources2Request
+{
+    BridgeArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddBridgeSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8047,6 +11355,8 @@ catch (ApiException<AddBridgeSources2Error> ex)
 **OnSuccess**: <code>[AddBridgeSourcesResponse](src/AmazonMediaconnect/Models/AddBridgeSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddBridgeSources2Error](src/AmazonMediaconnect/Errors/AddBridgeSources2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddBridgeSourcesResponse, AddBridgeSources2Error&gt;&gt; AddBridgeSources2AsResult(AddBridgeSources2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8095,6 +11405,33 @@ catch (ApiException<AddFlowSources3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.AddFlowSources3AsResult(new AddFlowSources3Request
+{
+    FlowArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type AddFlowSourcesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8113,6 +11450,8 @@ catch (ApiException<AddFlowSources3Error> ex)
 **OnSuccess**: <code>[AddFlowSourcesResponse](src/AmazonMediaconnect/Models/AddFlowSourcesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[AddFlowSources3Error](src/AmazonMediaconnect/Errors/AddFlowSources3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;AddFlowSourcesResponse, AddFlowSources3Error&gt;&gt; AddFlowSources3AsResult(AddFlowSources3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8165,6 +11504,34 @@ catch (ApiException<RemoveBridgeSource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.RemoveBridgeSource2AsResult(new RemoveBridgeSource2Request
+{
+    BridgeArn = "some example string",
+    SourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveBridgeSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8183,6 +11550,8 @@ catch (ApiException<RemoveBridgeSource2Error> ex)
 **OnSuccess**: <code>[RemoveBridgeSourceResponse](src/AmazonMediaconnect/Models/RemoveBridgeSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveBridgeSource2Error](src/AmazonMediaconnect/Errors/RemoveBridgeSource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveBridgeSourceResponse, RemoveBridgeSource2Error&gt;&gt; RemoveBridgeSource2AsResult(RemoveBridgeSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8235,6 +11604,34 @@ catch (ApiException<RemoveFlowSource3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.RemoveFlowSource3AsResult(new RemoveFlowSource3Request
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RemoveFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8253,6 +11650,8 @@ catch (ApiException<RemoveFlowSource3Error> ex)
 **OnSuccess**: <code>[RemoveFlowSourceResponse](src/AmazonMediaconnect/Models/RemoveFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[RemoveFlowSource3Error](src/AmazonMediaconnect/Errors/RemoveFlowSource3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RemoveFlowSourceResponse, RemoveFlowSource3Error&gt;&gt; RemoveFlowSource3AsResult(RemoveFlowSource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8305,6 +11704,34 @@ catch (ApiException<UpdateBridgeSource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.UpdateBridgeSource2AsResult(new UpdateBridgeSource2Request
+{
+    BridgeArn = "some example string",
+    SourceName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBridgeSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8323,6 +11750,8 @@ catch (ApiException<UpdateBridgeSource2Error> ex)
 **OnSuccess**: <code>[UpdateBridgeSourceResponse](src/AmazonMediaconnect/Models/UpdateBridgeSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateBridgeSource2Error](src/AmazonMediaconnect/Errors/UpdateBridgeSource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBridgeSourceResponse, UpdateBridgeSource2Error&gt;&gt; UpdateBridgeSource2AsResult(UpdateBridgeSource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8375,6 +11804,34 @@ catch (ApiException<UpdateFlowSource3Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Sources.UpdateFlowSource3AsResult(new UpdateFlowSource3Request
+{
+    FlowArn = "some example string",
+    SourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateFlowSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8393,6 +11850,8 @@ catch (ApiException<UpdateFlowSource3Error> ex)
 **OnSuccess**: <code>[UpdateFlowSourceResponse](src/AmazonMediaconnect/Models/UpdateFlowSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UpdateFlowSource3Error](src/AmazonMediaconnect/Errors/UpdateFlowSource3Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateFlowSourceResponse, UpdateFlowSource3Error&gt;&gt; UpdateFlowSource3AsResult(UpdateFlowSource3Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8448,6 +11907,33 @@ catch (ApiException<ListTagsForGlobalResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForGlobalResourceAsResult(new ListTagsForGlobalResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForGlobalResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8466,6 +11952,8 @@ catch (ApiException<ListTagsForGlobalResourceError> ex)
 **OnSuccess**: <code>[ListTagsForGlobalResourceResponse](src/AmazonMediaconnect/Models/ListTagsForGlobalResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForGlobalResourceError](src/AmazonMediaconnect/Errors/ListTagsForGlobalResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForGlobalResourceResponse, ListTagsForGlobalResourceError&gt;&gt; ListTagsForGlobalResourceAsResult(ListTagsForGlobalResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8517,6 +12005,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8535,6 +12050,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonMediaconnect/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonMediaconnect/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8586,6 +12103,33 @@ catch (ApiException<TagGlobalResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagGlobalResourceAsResult(new TagGlobalResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8604,6 +12148,8 @@ catch (ApiException<TagGlobalResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[TagGlobalResourceError](src/AmazonMediaconnect/Errors/TagGlobalResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagGlobalResourceError&gt;&gt; TagGlobalResourceAsResult(TagGlobalResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8652,6 +12198,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8670,6 +12240,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonMediaconnect/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8722,6 +12294,34 @@ catch (ApiException<UntagGlobalResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagGlobalResourceAsResult(new UntagGlobalResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8740,6 +12340,8 @@ catch (ApiException<UntagGlobalResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UntagGlobalResourceError](src/AmazonMediaconnect/Errors/UntagGlobalResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagGlobalResourceError&gt;&gt; UntagGlobalResourceAsResult(UntagGlobalResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8792,6 +12394,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type string
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8810,6 +12440,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>string</code>
 
 **OnError**: <code>[ApiException](src/AmazonMediaconnect/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonMediaconnect/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;string, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

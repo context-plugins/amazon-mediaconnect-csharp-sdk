@@ -54,6 +54,32 @@ public sealed class Tags
             cancellationToken);
 
     /// <summary>
+    /// List Tags For Global Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListTagsForGlobalResourceResponse"/> of <see cref="ListTagsForGlobalResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the tags associated with a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
+    /// </remarks>
+    public Task<ApiResult<ListTagsForGlobalResourceResponse, ListTagsForGlobalResourceError>> ListTagsForGlobalResourceAsResult(ListTagsForGlobalResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/tags/global/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListTagsForGlobalResourceResponse>(),
+            ListTagsForGlobalResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Tags For Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -68,6 +94,32 @@ public sealed class Tags
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/tags/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListTagsForResourceResponse>(),
+            ListTagsForResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Tags For Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListTagsForResourceResponse"/> of <see cref="ListTagsForResourceError"/> instance.</returns>
+    /// <remarks>
+    /// List all tags on a MediaConnect resource in the current region.
+    /// </remarks>
+    public Task<ApiResult<ListTagsForResourceResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/tags/{ResourceArn}"),
             [new TemplateParam("ResourceArn", request.ResourceArn)],
             [],
@@ -108,6 +160,32 @@ public sealed class Tags
             cancellationToken);
 
     /// <summary>
+    /// Tag Global Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="TagGlobalResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Adds tags to a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
+    /// </remarks>
+    public Task<ApiResult<string, TagGlobalResourceError>> TagGlobalResourceAsResult(TagGlobalResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/tags/global/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            TagGlobalResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Tag Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -122,6 +200,32 @@ public sealed class Tags
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/tags/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<string>(),
+            TagResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Tag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="TagResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Associates the specified tags to a resource with the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are deleted as well.
+    /// </remarks>
+    public Task<ApiResult<string, TagResourceError>> TagResourceAsResult(TagResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/tags/{ResourceArn}"),
             [new TemplateParam("ResourceArn", request.ResourceArn)],
             [],
@@ -162,6 +266,32 @@ public sealed class Tags
             cancellationToken);
 
     /// <summary>
+    /// Untag Global Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UntagGlobalResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Removes tags from a global resource in AWS Elemental MediaConnect. The API supports the following global resources: router inputs, router outputs and router network interfaces.
+    /// </remarks>
+    public Task<ApiResult<string, UntagGlobalResourceError>> UntagGlobalResourceAsResult(UntagGlobalResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/tags/global/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [new Param("tagKeys", request.TagKeys)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            UntagGlobalResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Untag Resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -176,6 +306,32 @@ public sealed class Tags
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/tags/{ResourceArn}"),
+            [new TemplateParam("ResourceArn", request.ResourceArn)],
+            [new Param("tagKeys", request.TagKeys)],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<string>(),
+            UntagResourceError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Untag Resource
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="string"/> of <see cref="UntagResourceError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes specified tags from a resource in the current region.
+    /// </remarks>
+    public Task<ApiResult<string, UntagResourceError>> UntagResourceAsResult(UntagResourceRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/tags/{ResourceArn}"),
             [new TemplateParam("ResourceArn", request.ResourceArn)],
             [new Param("tagKeys", request.TagKeys)],

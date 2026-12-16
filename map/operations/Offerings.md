@@ -12,6 +12,7 @@ Accessor: `client.Offerings` · Source: `src/AmazonMediaconnect/Api/Offerings.cs
 - **Signature**: `DescribeOffering(DescribeOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OfferingArn`
 - **Returns**: `DescribeOfferingResponse`
+- **Result**: `Task<ApiResult<DescribeOfferingResponse, DescribeOfferingError>> DescribeOfferingAsResult(DescribeOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeOfferingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Offerings` · Source: `src/AmazonMediaconnect/Api/Offerings.cs
 - **Signature**: `ListOfferings(ListOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `maxResults` ← `MaxResults`, `nextToken` ← `NextToken`
 - **Returns**: `ListOfferingsResponse`
+- **Result**: `Task<ApiResult<ListOfferingsResponse, ListOfferingsError>> ListOfferingsAsResult(ListOfferingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListOfferingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Offerings` · Source: `src/AmazonMediaconnect/Api/Offerings.cs
 - **Signature**: `PurchaseOffering(PurchaseOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `OfferingArn`
 - **Returns**: `PurchaseOfferingResponse`
+- **Result**: `Task<ApiResult<PurchaseOfferingResponse, PurchaseOfferingError>> PurchaseOfferingAsResult(PurchaseOfferingRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<PurchaseOfferingError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetForbiddenException([NotNullWhen(true)] out ForbiddenException? value)` [403] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetTooManyRequestsException([NotNullWhen(true)] out TooManyRequestsException? value)` [429] · `TryGetInternalServerErrorException([NotNullWhen(true)] out InternalServerErrorException? value)` [500] · `TryGetServiceUnavailableException([NotNullWhen(true)] out ServiceUnavailableException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

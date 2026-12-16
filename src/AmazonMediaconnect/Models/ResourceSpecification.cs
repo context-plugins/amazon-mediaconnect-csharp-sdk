@@ -15,8 +15,9 @@ public record ResourceSpecification
     /// <summary>
     /// The type of resource and the unit that is being billed for.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("ResourceType")]
-    public string ResourceType { get; } = "Mbps_Outbound_Bandwidth";
+    public string ResourceType { get; private init; } = "Mbps_Outbound_Bandwidth";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

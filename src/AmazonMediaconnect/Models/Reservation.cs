@@ -26,8 +26,9 @@ public record Reservation
     /// <summary>
     /// The unit of measurement for the duration of the reservation. MediaConnect defines this value in the offering.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("DurationUnits")]
-    public string DurationUnits { get; } = "MONTHS";
+    public string DurationUnits { get; private init; } = "MONTHS";
 
     /// <summary>
     /// The day and time that this reservation expires. This value is calculated based on the start date and time that you set and the offering's duration.
@@ -72,8 +73,9 @@ public record Reservation
     /// <summary>
     /// The unit of measurement that is used for billing. This value, in combination with pricePerUnit, makes up the rate. MediaConnect defines this value in the offering.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("PriceUnits")]
-    public string PriceUnits { get; } = "HOURLY";
+    public string PriceUnits { get; private init; } = "HOURLY";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) that MediaConnect assigns to the reservation when you purchase an offering.
